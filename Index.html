@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DisciplineEdge — Tradovate Rule & Diagnostic Journal</title>
+<style>
+:root {
+  --bg: #080c14;
+  --surface: #0f1623;
+  --surface2: #151e2e;
+  --surface3: #1b263b;
+  --border: #233047;
+  --border-hi: #334563;
+  --text: #e2e8f0;
+  --muted: #8b9bb4;
+  --dim: #5e6f8a;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --blue: #38bdf8;
+  --blue-bg: rgba(56, 189, 248, 0.13);
+  --violet: #a78bfa;
+  --violet-bg: rgba(167, 139, 250, 0.13);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 13px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.sky { color: var(--blue); }
+.vio { color: var(--violet); }
+.muted { color: var(--muted); }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(8, 12, 20, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+}
+.topbar-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; max-width: 1460px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #051018; font-size: 13px; letter-spacing: -0.5px;
+}
+.brand-title { font-weight: 700; font-size: 14px; letter-spacing: 0.2px; }
+.brand-sub { font-size: 11px; color: var(--muted); }
+.cme-badge {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--blue);
+}
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.seg {
+  display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px; gap: 2px;
+}
+.seg button {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 4px 9px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.seg button.active { background: var(--surface3); color: var(--text); }
+.seg button:hover:not(.active) { color: var(--text); }
+.btn {
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+  padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--border-hi); background: var(--surface3); }
+.btn-primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+.btn-primary:hover { background: #0369a1; }
+.btn-green { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.45); color: var(--green); }
+.btn-green:hover { background: rgba(16,185,129,0.24); }
+.btn-amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.45); color: var(--amber); }
+.btn-red { background: var(--red-bg); border-color: rgba(239,68,68,0.45); color: var(--red); }
+select.sel, input.inp, textarea.inp {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  padding: 5px 8px; border-radius: 6px; font-size: 12px; font-family: inherit;
+}
+select.sel:focus, input.inp:focus, textarea.inp:focus { outline: none; border-color: var(--blue); }
+
+/* Tabs */
+.nav-tabs {
+  max-width: 1460px; margin: 8px auto 0; display: flex; flex-wrap: wrap; gap: 4px;
+  border-top: 1px solid rgba(35, 48, 71, 0.6); padding-top: 8px;
+}
+.tab-btn {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface); }
+.tab-btn.active { color: var(--text); background: var(--surface2); border-color: var(--border-hi); }
+
+/* Layout */
+.container { max-width: 1460px; margin: 0 auto; padding: 16px 18px 40px; }
+.grid { display: grid; gap: 12px; }
+.grid-kpi { grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 980px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+.card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; margin: 4px 0 2px; }
+.kpi-sub { font-size: 11px; color: var(--muted); }
+
+/* Pills & Tags */
+.pill {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.pill-green { background: var(--green-bg); color: var(--green); border-color: rgba(16,185,129,0.3); }
+.pill-red { background: var(--red-bg); color: var(--red); border-color: rgba(239,68,68,0.3); }
+.pill-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+.pill-blue { background: var(--blue-bg); color: var(--blue); border-color: rgba(56,189,248,0.3); }
+.pill-violet { background: var(--violet-bg); color: var(--violet); border-color: rgba(167,139,250,0.3); }
+.pill-muted { background: var(--surface2); color: var(--muted); border-color: var(--border); }
+
+/* Progress bars */
+.bar-wrap { height: 7px; background: var(--surface3); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.bar-fill { height: 100%; border-radius: 99px; transition: width 0.2s; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+  text-align: left; padding: 8px 10px; background: var(--surface2);
+  color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+td { padding: 8px 10px; border-bottom: 1px solid rgba(35,48,71,0.55); vertical-align: middle; }
+tr.clickable:hover { background: rgba(56, 189, 248, 0.05); cursor: pointer; }
+tfoot td {
+  background: var(--surface2); font-weight: 700; border-top: 2px solid var(--border-hi); border-bottom: 0;
+}
+.num { text-align: right; }
+
+/* Calendar */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-hdr {
+  text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.6px; color: var(--muted); padding: 6px 4px;
+  background: var(--surface2); border-radius: 6px; border: 1px solid var(--border);
+}
+.cal-hdr.sat { color: var(--violet); border-color: rgba(167,139,250,0.35); background: rgba(167,139,250,0.08); }
+.cal-cell {
+  min-height: 98px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; justify-content: space-between;
+  transition: border-color 0.15s;
+}
+.cal-cell.empty { opacity: 0.28; background: transparent; }
+.cal-cell.active-day { cursor: pointer; }
+.cal-cell.active-day:hover { border-color: var(--blue); }
+.cal-cell.win-day { border-color: rgba(16,185,129,0.45); background: linear-gradient(180deg, rgba(16,185,129,0.08), var(--surface)); }
+.cal-cell.loss-day { border-color: rgba(239,68,68,0.45); background: linear-gradient(180deg, rgba(239,68,68,0.08), var(--surface)); }
+.cal-cell.sat-rollup {
+  border-color: rgba(167,139,250,0.38); border-left: 3px solid var(--violet);
+  background: linear-gradient(180deg, rgba(167,139,250,0.08), var(--surface));
+  cursor: pointer;
+}
+.cal-cell.sat-rollup:hover { border-color: var(--violet); }
+.cal-date { font-size: 11px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+.cal-pnl { font-size: 14px; font-weight: 700; margin: 4px 0 2px; }
+.cal-meta { font-size: 10px; color: var(--muted); }
+
+/* Projection Grid */
+.proj-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1100px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.proj-card {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  transition: border-color 0.15s;
+}
+.proj-card:hover { border-color: var(--blue); }
+.proj-card.rollup { border-left: 3px solid var(--violet); border-color: rgba(167,139,250,0.45); }
+
+/* Chart */
+.chart-box { position: relative; width: 100%; user-select: none; touch-action: none; }
+.chart-hud {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  padding: 7px 10px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; margin-bottom: 8px; font-size: 11px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(3, 6, 12, 0.78); z-index: 90;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal {
+  background: var(--surface); border: 1px solid var(--border-hi); border-radius: 12px;
+  width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+  padding: 18px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 15px; font-weight: 700; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select, .field textarea { width: 100%; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+  border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+}
+.chip.active { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+
+.banner {
+  padding: 9px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 12px;
+  border: 1px solid var(--border); background: var(--surface2);
+}
+.banner-amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+.banner-green { background: var(--green-bg); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+.banner-blue { background: var(--blue-bg); border-color: rgba(56,189,248,0.4); color: #7dd3fc; }
+
+.toast {
+  position: fixed; bottom: 18px; right: 18px; z-index: 120;
+  background: var(--surface3); border: 1px solid var(--blue); color: var(--text);
+  padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  var STORAGE_KEY = 'discipline_edge_v9_prod';
+  var memStore = {};
+  var storagePersistent = true;
+
+  function safeGet(k) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v !== null ? v : (memStore[k] || null);
+    } catch (e) {
+      storagePersistent = false;
+      return memStore[k] || null;
+    }
+  }
+  function safeSet(k, v) {
+    memStore[k] = v;
+    try {
+      window.localStorage.setItem(k, v);
+    } catch (e) {
+      storagePersistent = false;
+    }
+  }
+
+  function round2(n) {
+    return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+  }
+  function fmtMoney(n, signed) {
+    var v = round2(n);
+    var abs = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (v < 0) return '-$' + abs;
+    return (signed && v > 0 ? '+$' : '$') + abs;
+  }
+  function fmtPct(n, signed) {
+    var v = round2(n);
+    return (signed && v > 0 ? '+' : '') + v.toFixed(1) + '%';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function parseWall(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(iso || ''));
+    if (!m) return { y: 2026, mo: 12, d: 1, h: 9, mi: 0, s: 0, utcMs: Date.UTC(2026, 11, 1, 9, 0, 0) };
+    var y = +m[1], mo = +m[2], d = +m[3], h = +m[4], mi = +m[5], s = +(m[6] || 0);
+    return { y: y, mo: mo, d: d, h: h, mi: mi, s: s, utcMs: Date.UTC(y, mo - 1, d, h, mi, s) };
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateStrUTC(ms) {
+    var dt = new Date(ms);
+    return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+  }
+  function cmeSessionDate(iso) {
+    var p = parseWall(iso);
+    var baseMs = Date.UTC(p.y, p.mo - 1, p.d);
+    if (p.h >= 18) return dateStrUTC(baseMs + 86400000);
+    return dateStrUTC(baseMs);
+  }
+  function weekSaturday(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+    var dt = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var dow = dt.getUTCDay();
+    var add = (6 - dow + 7) % 7;
+    return dateStrUTC(dt.getTime() + add * 86400000);
+  }
+  function fmtTimeShort(iso) {
+    var p = parseWall(iso);
+    return pad2(p.mo) + '/' + pad2(p.d) + ' ' + pad2(p.h) + ':' + pad2(p.mi) + ':' + pad2(p.s);
+  }
+  function getSessionBlock(iso) {
+    var p = parseWall(iso);
+    var hr = p.h + p.mi / 60 + p.s / 3600;
+    if (hr >= 8 && hr < 12) return 'Morning (8A-12P)';
+    if (hr >= 18 && hr < 23) return 'Evening (6P-11P)';
+    if (hr >= 12 && hr < 17) return 'Afternoon (12P-5P)';
+    return 'Overnight (11P-8A)';
+  }
+  function isInActiveWindow(iso) {
+    var p = parseWall(iso);
+    var hr = p.h + p.mi / 60 + p.s / 3600;
+    return (hr >= 8 && hr < 12) || (hr >= 18 && hr < 23);
+  }
+  function isMicroSymbol(sym) {
+    var s = String(sym || '').toUpperCase();
+    return s.startsWith('MNQ') || s.startsWith('MES') || s.startsWith('MYM') || s.startsWith('M2K') || s.startsWith('MCL') || s.startsWith('MGC');
+  }
+  function pointValue(sym) {
+    var s = String(sym || '').toUpperCase();
+    if (s.startsWith('MNQ')) return 2;
+    if (s.startsWith('NQ')) return 20;
+    if (s.startsWith('MES')) return 5;
+    if (s.startsWith('ES')) return 50;
+    if (s.startsWith('MYM')) return 0.5;
+    if (s.startsWith('YM')) return 5;
+    if (s.startsWith('M2K')) return 5;
+    if (s.startsWith('RTY')) return 50;
+    return 2;
+  }
+
+  var SEED_TRADES = [
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 5, "entryPrice": 27631.25, "exitPrice": 27586.0, "entryTime": "2026-12-03T13:34:02", "exitTime": "2026-12-03T13:40:13", "grossPnl": 452.5, "buyFillId": "754334730020", "sellFillId": "754334730010"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 27569.5, "exitPrice": 27643.75, "entryTime": "2026-12-03T13:42:21", "exitTime": "2026-12-03T15:10:06", "grossPnl": -297.0, "buyFillId": "754334730110", "sellFillId": "754334730031"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 27569.25, "exitPrice": 27644.0, "entryTime": "2026-12-03T13:42:21", "exitTime": "2026-12-03T15:10:06", "grossPnl": -299.0, "buyFillId": "754334730118", "sellFillId": "754334730037"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 27569.5, "exitPrice": 27644.0, "entryTime": "2026-12-03T13:42:21", "exitTime": "2026-12-03T15:10:06", "grossPnl": -149.0, "buyFillId": "754334730118", "sellFillId": "754334730031"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 27596.5, "exitPrice": 27644.0, "entryTime": "2026-12-03T13:43:16", "exitTime": "2026-12-03T15:10:06", "grossPnl": -190.0, "buyFillId": "754334730118", "sellFillId": "754334730046"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 27596.25, "exitPrice": 27644.25, "entryTime": "2026-12-03T13:43:16", "exitTime": "2026-12-03T15:10:06", "grossPnl": -96.0, "buyFillId": "754334730130", "sellFillId": "754334730052"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 27596.5, "exitPrice": 27644.25, "entryTime": "2026-12-03T13:43:16", "exitTime": "2026-12-03T15:10:06", "grossPnl": -191.0, "buyFillId": "754334730130", "sellFillId": "754334730046"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 27608.5, "exitPrice": 27644.25, "entryTime": "2026-12-03T13:50:54", "exitTime": "2026-12-03T15:10:06", "grossPnl": -71.5, "buyFillId": "754334730130", "sellFillId": "754334730076"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 4, "entryPrice": 27608.75, "exitPrice": 27644.25, "entryTime": "2026-12-03T13:50:54", "exitTime": "2026-12-03T15:10:06", "grossPnl": -284.0, "buyFillId": "754334730130", "sellFillId": "754334730070"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 5, "entryPrice": 27623.5, "exitPrice": 27644.25, "entryTime": "2026-12-03T13:55:42", "exitTime": "2026-12-03T15:10:06", "grossPnl": -207.5, "buyFillId": "754334730130", "sellFillId": "754334730088"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 27302.5, "exitPrice": 27169.5, "entryTime": "2026-12-03T21:37:33", "exitTime": "2026-12-03T21:52:32", "grossPnl": 266.0, "buyFillId": "754334730163", "sellFillId": "754334730154"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 27302.5, "exitPrice": 27169.5, "entryTime": "2026-12-03T21:37:33", "exitTime": "2026-12-03T21:52:32", "grossPnl": 532.0, "buyFillId": "754334730171", "sellFillId": "754334730154"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 27181.75, "exitPrice": 27031.5, "entryTime": "2026-12-03T22:34:48", "exitTime": "2026-12-04T00:32:09", "grossPnl": 300.5, "buyFillId": "754334730205", "sellFillId": "754334730183"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 1, "entryPrice": 26540.75, "exitPrice": 26462.25, "entryTime": "2026-12-07T09:36:44", "exitTime": "2026-12-07T09:37:48", "grossPnl": -157.0, "buyFillId": "754334730225", "sellFillId": "754334730258"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26479.25, "exitPrice": 26381.5, "entryTime": "2026-12-07T09:37:56", "exitTime": "2026-12-07T12:54:14", "grossPnl": 195.5, "buyFillId": "754334730338", "sellFillId": "754334730270"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26595.25, "exitPrice": 26422.0, "entryTime": "2026-12-07T10:21:27", "exitTime": "2026-12-07T13:06:03", "grossPnl": 346.5, "buyFillId": "754334730365", "sellFillId": "754334730300"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 1, "entryPrice": 26431.75, "exitPrice": 26666.75, "entryTime": "2026-12-07T18:48:44", "exitTime": "2026-12-07T21:37:02", "grossPnl": 470.0, "buyFillId": "754334730389", "sellFillId": "754334730419"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26915.25, "exitPrice": 26826.0, "entryTime": "2026-12-09T10:15:53", "exitTime": "2026-12-09T10:25:41", "grossPnl": 178.5, "buyFillId": "754334730477", "sellFillId": "754334730439"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26910.25, "exitPrice": 26786.5, "entryTime": "2026-12-09T11:05:07", "exitTime": "2026-12-09T11:53:47", "grossPnl": 247.5, "buyFillId": "754334730531", "sellFillId": "754334730496"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26989.5, "exitPrice": 26834.5, "entryTime": "2026-12-09T19:03:08", "exitTime": "2026-12-09T19:58:20", "grossPnl": 310.0, "buyFillId": "754334730574", "sellFillId": "754334730552"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26582.5, "exitPrice": 26732.5, "entryTime": "2026-12-10T08:45:53", "exitTime": "2026-12-10T09:31:04", "grossPnl": -300.0, "buyFillId": "754334730665", "sellFillId": "754334730618"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 1, "entryPrice": 26795.0, "exitPrice": 26921.0, "entryTime": "2026-12-10T09:32:42", "exitTime": "2026-12-10T09:55:01", "grossPnl": 252.0, "buyFillId": "754334730693", "sellFillId": "754334730712"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 1, "entryPrice": 26984.0, "exitPrice": 26858.75, "entryTime": "2026-12-10T09:57:33", "exitTime": "2026-12-10T10:01:41", "grossPnl": 250.5, "buyFillId": "754334730754", "sellFillId": "754334730732"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 1, "entryPrice": 26581.0, "exitPrice": 26436.75, "entryTime": "2026-12-10T10:45:11", "exitTime": "2026-12-10T10:57:59", "grossPnl": -288.5, "buyFillId": "754334730779", "sellFillId": "754334730802"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 2, "entryPrice": 26342.5, "exitPrice": 26353.0, "entryTime": "2026-12-10T11:02:40", "exitTime": "2026-12-10T11:36:16", "grossPnl": 42.0, "buyFillId": "754334730834", "sellFillId": "754334730860"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 2, "entryPrice": 26357.5, "exitPrice": 26329.0, "entryTime": "2026-12-10T11:37:39", "exitTime": "2026-12-10T11:43:04", "grossPnl": -114.0, "buyFillId": "754334730875", "sellFillId": "754334730897"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 26333.5, "exitPrice": 26394.5, "entryTime": "2026-12-10T11:43:33", "exitTime": "2026-12-10T11:56:04", "grossPnl": -244.0, "buyFillId": "754334730934", "sellFillId": "754334730916"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 1, "entryPrice": 26376.0, "exitPrice": 26301.0, "entryTime": "2026-12-10T11:56:40", "exitTime": "2026-12-10T12:12:32", "grossPnl": -150.0, "buyFillId": "754334730949", "sellFillId": "754334730971"},
+    {"symbol": "MNQZ6", "direction": "Long", "qty": 1, "entryPrice": 26376.0, "exitPrice": 26300.75, "entryTime": "2026-12-10T11:56:40", "exitTime": "2026-12-10T12:12:32", "grossPnl": -150.5, "buyFillId": "754334730949", "sellFillId": "754334730979"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 26290.75, "exitPrice": 26220.5, "entryTime": "2026-12-10T12:13:57", "exitTime": "2026-12-10T12:56:04", "grossPnl": 281.0, "buyFillId": "754334731054", "sellFillId": "754334730994"},
+    {"symbol": "MNQZ6", "direction": "Short", "qty": 2, "entryPrice": 26298.75, "exitPrice": 26189.25, "entryTime": "2026-12-10T12:25:07", "exitTime": "2026-12-10T13:00:18", "grossPnl": 438.0, "buyFillId": "754334731065", "sellFillId": "754334731028"}
+  ].map(function(t, idx) {
+    return Object.assign({ id: 'seed_' + (idx + 1), tags: [], tvUrl: '', notes: '' }, t);
+  });
+
+  var DEFAULT_TAGS = ['A+ Setup', 'Liquidity Sweep', 'Trend Continuation', 'Opening Range', 'Evening Runner', 'Impulse / Tilt'];
+
+  var PROJ_TEMPLATES = [
+    { id: 'w2_l0', label: '2W / 0L (Clean Day)', w: 2, l: 0, note: 'Morning + Evening A+ runners' },
+    { id: 'w2_l1', label: '2W / 1L (Active Green)', w: 2, l: 1, note: 'Morning 1W/1L + Evening 1W' },
+    { id: 'w1_l0', label: '1W / 0L (One & Done)', w: 1, l: 0, note: 'Single clean setup, locked green' },
+    { id: 'w1_l1', label: '1W / 1L (Slight Green)', w: 1, l: 1, note: '10m cooldown honored between trades' },
+    { id: 'w2_l2', label: '2W / 2L (Shutoff Green)', w: 2, l: 2, note: '2-Loss shutoff honored, no tilt' },
+    { id: 'w1_l2', label: '1W / 2L (Shutoff Cap)', w: 1, l: 2, note: '2-Loss shutoff stopped bleed' },
+    { id: 'w0_l2', label: '0W / 2L (Max Red Day)', w: 0, l: 2, note: 'Hard 2-loss daily cap respected' },
+    { id: 'w0_l0', label: '0W / 0L (Flat / No Setup)', w: 0, l: 0, note: 'Patience day — preserved capital' }
+  ];
+
+  function createDefaultAccount() {
+    return {
+      id: 'acc_tradeify_50k',
+      name: 'Tradeify 50K (TDFYG50583367289)',
+      nominalStart: 50000.00,
+      realCapital: 2000.00,
+      targetProfit: 3000.00,
+      fees: { microRT: 1.88, miniRT: 5.76 },
+      rules: {
+        maxLossesPerDay: 2,
+        cooldownMinutes: 10,
+        maxStopPerContract: 250,
+        tierStep: 2000,
+        maxContractsBase: 1
+      },
+      trades: JSON.parse(JSON.stringify(SEED_TRADES)),
+      dayNotes: {},
+      dirtyCount: 0,
+      lastBackup: null
+    };
+  }
+
+  function loadState() {
+    var raw = safeGet(STORAGE_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.accounts) && parsed.accounts.length) return parsed;
+      } catch (e) {}
+    }
+    return {
+      activeAccountId: 'acc_tradeify_50k',
+      accounts: [createDefaultAccount()],
+      tab: 'dashboard',
+      pnlMode: 'net',
+      balanceMode: 'real',
+      calYear: 2026,
+      calMonth: 11,
+      journalView: 'grouped',
+      journalSearch: '',
+      journalTag: 'ALL',
+      reportWeek: null,
+      proj: {
+        mode: 'actual_wr',
+        winRateSource: 'grouped',
+        customWr: 58.3,
+        tradesPerWeek: 12,
+        contracts: 1,
+        lossModel: 'avg',
+        days: [
+          { date: '2026-12-14', label: 'Mon Dec 14', tpl: 'w2_l1' },
+          { date: '2026-12-15', label: 'Tue Dec 15', tpl: 'w1_l1' },
+          { date: '2026-12-16', label: 'Wed Dec 16', tpl: 'w0_l2' },
+          { date: '2026-12-17', label: 'Thu Dec 17', tpl: 'w2_l1' },
+          { date: '2026-12-18', label: 'Fri Dec 18', tpl: 'w2_l0' }
+        ]
+      }
+    };
+  }
+
+  var state = loadState();
+  function saveState() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+  function getAccount() {
+    var acc = state.accounts.find(function(a) { return a.id === state.activeAccountId; });
+    return acc || state.accounts[0];
+  }
+  function markDirty() {
+    getAccount().dirtyCount = (getAccount().dirtyCount || 0) + 1;
+    saveState();
+  }
+  function showToast(msg) {
+    var root = document.getElementById('toast-root');
+    root.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(function() { root.innerHTML = ''; }, 3200);
+  }
+
+  function feeForFill(acc, fill) {
+    var rt = isMicroSymbol(fill.symbol) ? Number(acc.fees.microRT) : Number(acc.fees.miniRT);
+    return round2(Number(fill.qty) * rt);
+  }
+  function activePnl(obj) { return state.pnlMode === 'net' ? obj.netPnl : obj.grossPnl; }
+  function capitalBase(acc) {
+    if (state.balanceMode === 'profit') return 0;
+    if (state.balanceMode === 'nominal') return Number(acc.nominalStart || 50000);
+    return Number(acc.realCapital || 2000);
+  }
+  function capitalLabel(acc) {
+    if (state.balanceMode === 'profit') return 'Profit Only';
+    if (state.balanceMode === 'nominal') return 'Nominal ($' + Number(acc.nominalStart).toLocaleString() + ')';
+    return 'Real Capital ($' + Number(acc.realCapital).toLocaleString() + ')';
+  }
+
+  function analyzeAccount(acc) {
+    var fills = acc.trades.map(function(t) {
+      var fee = feeForFill(acc, t);
+      var gross = round2(t.grossPnl);
+      var net = round2(gross - fee);
+      var eWall = parseWall(t.entryTime);
+      var xWall = parseWall(t.exitTime);
+      return Object.assign({}, t, {
+        fee: fee, grossPnl: gross, netPnl: net,
+        entryMs: eWall.utcMs, exitMs: xWall.utcMs,
+        cmeDate: cmeSessionDate(t.entryTime),
+        session: getSessionBlock(t.entryTime),
+        entryInWindow: isInActiveWindow(t.entryTime),
+        exitInWindow: isInActiveWindow(t.exitTime)
+      });
+    }).sort(function(a, b) { return a.entryMs - b.entryMs || a.exitMs - b.exitMs; });
+
+    var events = [];
+    fills.forEach(function(f) {
+      events.push({ ms: f.entryMs, dq: f.qty, day: f.cmeDate });
+      events.push({ ms: f.exitMs, dq: -f.qty, day: f.cmeDate });
+    });
+    events.sort(function(a, b) { return a.ms - b.ms || a.dq - b.dq; });
+    var curOpen = 0, peakByDay = {};
+    events.forEach(function(ev) {
+      curOpen += ev.dq;
+      if (curOpen < 0) curOpen = 0;
+      peakByDay[ev.day] = Math.max(peakByDay[ev.day] || 0, curOpen);
+    });
+
+    var grpMap = {}, grouped = [];
+    fills.forEach(function(f) {
+      var key = [f.cmeDate, f.symbol, f.direction, f.entryTime, f.exitTime].join('|');
+      if (!grpMap[key]) {
+        var g = {
+          groupId: 'grp_' + grouped.length, key: key,
+          cmeDate: f.cmeDate, symbol: f.symbol, direction: f.direction,
+          entryTime: f.entryTime, exitTime: f.exitTime,
+          entryMs: f.entryMs, exitMs: f.exitMs, session: f.session,
+          entryInWindow: f.entryInWindow, exitInWindow: f.exitInWindow,
+          isRunner: f.entryInWindow && !f.exitInWindow,
+          qty: 0, grossPnl: 0, fee: 0, netPnl: 0, wEntry: 0, wExit: 0,
+          fills: [], tags: [], tvUrl: '', notes: ''
+        };
+        grpMap[key] = g;
+        grouped.push(g);
+      }
+      var gr = grpMap[key];
+      gr.fills.push(f);
+      gr.qty += f.qty;
+      gr.grossPnl = round2(gr.grossPnl + f.grossPnl);
+      gr.fee = round2(gr.fee + f.fee);
+      gr.netPnl = round2(gr.netPnl + f.netPnl);
+      gr.wEntry += f.entryPrice * f.qty;
+      gr.wExit += f.exitPrice * f.qty;
+      (f.tags || []).forEach(function(tg) { if (gr.tags.indexOf(tg) === -1) gr.tags.push(tg); });
+      if (!gr.tvUrl && f.tvUrl) gr.tvUrl = f.tvUrl;
+      if (!gr.notes && f.notes) gr.notes = f.notes;
+    });
+    grouped.forEach(function(g) {
+      g.entryPrice = round2(g.wEntry / g.qty);
+      g.exitPrice = round2(g.wExit / g.qty);
+      var conc = 0;
+      fills.forEach(function(f) { if (f.entryMs <= g.entryMs && f.exitMs > g.entryMs) conc += f.qty; });
+      g.concurrentQty = Math.max(g.qty, conc);
+      g.averagedDown = g.concurrentQty > g.qty;
+    });
+
+    var dailyLosses = {}, lastLossExit = {};
+    var ruleEquityBuf = Number(acc.realCapital || 2000);
+    var cumActualNet = 0, cumActualGross = 0, cumRuleNet = 0, cumRuleGross = 0;
+    var leakTotals = { OFF_WINDOW: 0, POST_2_LOSS: 0, OVERSIZED: 0, STOP_CREEP: 0, COOLDOWN: 0 };
+
+    grouped.forEach(function(g) {
+      var d = g.cmeDate;
+      if (!dailyLosses[d]) dailyLosses[d] = 0;
+      var allowed = Math.max(Number(acc.rules.maxContractsBase || 1), Math.floor(ruleEquityBuf / Number(acc.rules.tierStep || 2000)));
+      g.allowedQty = allowed;
+      g.breaks = [];
+
+      if (!g.entryInWindow) g.breaks.push({ code: 'OFF_WINDOW', label: 'Off-Window Entry' });
+      if (dailyLosses[d] >= Number(acc.rules.maxLossesPerDay || 2)) {
+        g.breaks.push({ code: 'POST_2_LOSS', label: 'Post 2-Loss Shutoff' });
+      }
+      if (lastLossExit[d] != null) {
+        var diffMin = (g.entryMs - lastLossExit[d]) / 60000;
+        if (diffMin >= 0 && diffMin < Number(acc.rules.cooldownMinutes || 10)) {
+          g.breaks.push({ code: 'COOLDOWN', label: 'Cooldown (' + diffMin.toFixed(1) + 'm)' });
+        }
+      }
+      if (g.concurrentQty > allowed) {
+        var lbl = g.averagedDown ? ('Stack ' + g.concurrentQty + ' > ' + allowed) : ('Size ' + g.qty + ' > ' + allowed);
+        g.breaks.push({ code: 'OVERSIZED', label: lbl });
+      }
+      var grossPerU = g.grossPnl / g.qty;
+      if (grossPerU < -Number(acc.rules.maxStopPerContract || 250)) {
+        g.breaks.push({ code: 'STOP_CREEP', label: 'Stop Creep (' + fmtMoney(grossPerU, true) + '/u)' });
+      }
+
+      g.isClean = g.breaks.length === 0;
+      cumActualNet = round2(cumActualNet + g.netPnl);
+      cumActualGross = round2(cumActualGross + g.grossPnl);
+      if (g.isClean) {
+        cumRuleNet = round2(cumRuleNet + g.netPnl);
+        cumRuleGross = round2(cumRuleGross + g.grossPnl);
+        ruleEquityBuf = round2(ruleEquityBuf + g.netPnl);
+      } else {
+        var pVal = activePnl(g);
+        if (pVal < 0) {
+          g.breaks.forEach(function(b) {
+            leakTotals[b.code] = round2((leakTotals[b.code] || 0) + pVal / g.breaks.length);
+          });
+        }
+      }
+      g.cumActualNet = cumActualNet; g.cumActualGross = cumActualGross;
+      g.cumRuleNet = cumRuleNet; g.cumRuleGross = cumRuleGross;
+
+      if (activePnl(g) < 0) { dailyLosses[d] += 1; lastLossExit[d] = g.exitMs; }
+    });
+
+    var dayMap = {};
+    grouped.forEach(function(g) {
+      if (!dayMap[g.cmeDate]) {
+        dayMap[g.cmeDate] = {
+          date: g.cmeDate, weekSat: weekSaturday(g.cmeDate),
+          trades: [], fillsCount: 0, qty: 0, grossPnl: 0, fee: 0, netPnl: 0,
+          wins: 0, losses: 0, runners: 0, peakConcurrent: peakByDay[g.cmeDate] || 0
+        };
+      }
+      var dm = dayMap[g.cmeDate];
+      dm.trades.push(g); dm.fillsCount += g.fills.length; dm.qty += g.qty;
+      dm.grossPnl = round2(dm.grossPnl + g.grossPnl);
+      dm.fee = round2(dm.fee + g.fee);
+      dm.netPnl = round2(dm.netPnl + g.netPnl);
+      if (activePnl(g) > 0) dm.wins += 1; else dm.losses += 1;
+      if (g.isRunner) dm.runners += 1;
+    });
+
+    function scoreList(list) {
+      if (!list.length) return { total: 100, p1: 25, p2: 25, p3: 25, p4: 25 };
+      var n = list.length;
+      var c1 = list.filter(function(g) { return !g.breaks.some(function(b) { return b.code === 'OFF_WINDOW'; }); }).length;
+      var c2 = list.filter(function(g) { return !g.breaks.some(function(b) { return b.code === 'POST_2_LOSS' || b.code === 'COOLDOWN'; }); }).length;
+      var c3 = list.filter(function(g) { return !g.breaks.some(function(b) { return b.code === 'OVERSIZED'; }); }).length;
+      var c4 = list.filter(function(g) { return !g.breaks.some(function(b) { return b.code === 'STOP_CREEP'; }); }).length;
+      var p1 = Math.round((c1 / n) * 25), p2 = Math.round((c2 / n) * 25);
+      var p3 = Math.round((c3 / n) * 25), p4 = Math.round((c4 / n) * 25);
+      return { total: p1 + p2 + p3 + p4, p1: p1, p2: p2, p3: p3, p4: p4 };
+    }
+
+    var days = Object.keys(dayMap).sort().map(function(k) {
+      var dm = dayMap[k]; dm.score = scoreList(dm.trades); return dm;
+    });
+
+    var weekMap = {};
+    days.forEach(function(dm) {
+      if (!weekMap[dm.weekSat]) {
+        weekMap[dm.weekSat] = { weekSat: dm.weekSat, days: [], trades: [], qty: 0, grossPnl: 0, fee: 0, netPnl: 0, wins: 0, losses: 0 };
+      }
+      var wm = weekMap[dm.weekSat];
+      wm.days.push(dm); wm.trades = wm.trades.concat(dm.trades); wm.qty += dm.qty;
+      wm.grossPnl = round2(wm.grossPnl + dm.grossPnl);
+      wm.fee = round2(wm.fee + dm.fee);
+      wm.netPnl = round2(wm.netPnl + dm.netPnl);
+      wm.wins += dm.wins; wm.losses += dm.losses;
+    });
+    var weeks = Object.keys(weekMap).sort().map(function(k) {
+      var wm = weekMap[k]; wm.score = scoreList(wm.trades); return wm;
+    });
+
+    var totGross = round2(fills.reduce(function(s, f) { return s + f.grossPnl; }, 0));
+    var totFee = round2(fills.reduce(function(s, f) { return s + f.fee; }, 0));
+    var totNet = round2(fills.reduce(function(s, f) { return s + f.netPnl; }, 0));
+    var totQty = fills.reduce(function(s, f) { return s + f.qty; }, 0);
+
+    var grpWins = grouped.filter(function(g) { return activePnl(g) > 0; });
+    var grpLosses = grouped.filter(function(g) { return activePnl(g) <= 0; });
+    var rawWins = fills.filter(function(f) { return activePnl(f) > 0; });
+    var overallScore = scoreList(grouped);
+
+    var empSetups = [], dLossEmp = {};
+    var microFee = Number(acc.fees.microRT || 1.88);
+    var stopCap = Number(acc.rules.maxStopPerContract || 250);
+    grouped.forEach(function(g) {
+      if (!dLossEmp[g.cmeDate]) dLossEmp[g.cmeDate] = 0;
+      if (g.entryInWindow && dLossEmp[g.cmeDate] < Number(acc.rules.maxLossesPerDay || 2)) {
+        var simGross = Math.max(-stopCap, g.grossPnl / g.qty);
+        var simNet = round2(simGross - microFee);
+        empSetups.push({ day: g.cmeDate, simGross: round2(simGross), simNet: simNet });
+        if (simNet < 0) dLossEmp[g.cmeDate] += 1;
+      }
+    });
+    var empW = empSetups.filter(function(x) { return x.simNet > 0; });
+    var empL = empSetups.filter(function(x) { return x.simNet <= 0; });
+    var empAvgWinNet = empW.length ? round2(empW.reduce(function(s, x) { return s + x.simNet; }, 0) / empW.length) : 279.82;
+    var empAvgLossNet = empL.length ? round2(empL.reduce(function(s, x) { return s + x.simNet; }, 0) / empL.length) : -220.88;
+    var empAvgWinGross = empW.length ? round2(empW.reduce(function(s, x) { return s + x.simGross; }, 0) / empW.length) : 281.70;
+    var empAvgLossGross = empL.length ? round2(empL.reduce(function(s, x) { return s + x.simGross; }, 0) / empL.length) : -219.00;
+    var empWr = empSetups.length ? round2((empW.length / empSetups.length) * 100) : 76.9;
+
+    var sessNames = ['Morning (8A-12P)', 'Evening (6P-11P)', 'Afternoon (12P-5P)', 'Overnight (11P-8A)'];
+    var sessions = sessNames.map(function(sn) {
+      var list = grouped.filter(function(g) { return g.session === sn; });
+      var pnl = round2(list.reduce(function(s, g) { return s + activePnl(g); }, 0));
+      var w = list.filter(function(g) { return activePnl(g) > 0; }).length;
+      return { name: sn, count: list.length, wins: w, wr: list.length ? (w / list.length) * 100 : 0, pnl: pnl };
+    });
+
+    return {
+      fills: fills, grouped: grouped, days: days, dayMap: dayMap, weeks: weeks, weekMap: weekMap,
+      totGross: totGross, totFee: totFee, totNet: totNet, totQty: totQty,
+      activeTotal: state.pnlMode === 'net' ? totNet : totGross,
+      ruleTotal: state.pnlMode === 'net' ? cumRuleNet : cumRuleGross,
+      grpWinRate: grouped.length ? (grpWins.length / grouped.length) * 100 : 0,
+      grpWinsCount: grpWins.length, grpLossesCount: grpLosses.length,
+      rawWinRate: fills.length ? (rawWins.length / fills.length) * 100 : 0,
+      rawWinsCount: rawWins.length, rawLossesCount: fills.length - rawWins.length,
+      score: overallScore, sessions: sessions, leakTotals: leakTotals,
+      emp: {
+        count: empSetups.length, wins: empW.length, losses: empL.length, wr: empWr,
+        avgWin: state.pnlMode === 'net' ? empAvgWinNet : empAvgWinGross,
+        avgLoss: state.pnlMode === 'net' ? empAvgLossNet : empAvgLossGross,
+        maxStopLoss: state.pnlMode === 'net' ? round2(-stopCap - microFee) : -stopCap
+      }
+    };
+  }
+
+  function scoreColor(sc) {
+    if (sc >= 85) return 'var(--green)';
+    if (sc >= 65) return 'var(--amber)';
+    return 'var(--red)';
+  }
+
+  function buildEquitySvg(points, baseVal, labelPrefix) {
+    if (!points.length) return '<div class="muted" style="padding:24px;text-align:center;">No trades logged yet.</div>';
+    var W = 900, H = 250, PL = 68, PR = 20, PT = 18, PB = 28;
+    var vals = [];
+    points.forEach(function(p) {
+      vals.push(p.actual);
+      if (p.rule != null) vals.push(p.rule);
+      if (p.low != null) vals.push(p.low);
+      if (p.high != null) vals.push(p.high);
+    });
+    vals.push(baseVal);
+    var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
+    if (maxV === minV) { maxV += 100; minV -= 100; }
+    var pad = (maxV - minV) * 0.12;
+    minV -= pad; maxV += pad;
+
+    function xOf(i) { return points.length === 1 ? (PL + W - PR) / 2 : PL + (i / (points.length - 1)) * (W - PL - PR); }
+    function yOf(v) { return PT + (1 - (v - minV) / (maxV - minV)) * (H - PT - PB); }
+
+    var gridLines = '';
+    for (var g = 0; g <= 4; g++) {
+      var gv = minV + (g / 4) * (maxV - minV), gy = yOf(gv);
+      gridLines += '<line x1="' + PL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + gy.toFixed(1) + '" stroke="#1e293b" stroke-width="1" />';
+      gridLines += '<text x="' + (PL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">' + fmtMoney(gv, baseVal === 0) + '</text>';
+    }
+    var baseY = yOf(baseVal);
+    var baseLine = '<line x1="' + PL + '" y1="' + baseY.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + baseY.toFixed(1) + '" stroke="#475569" stroke-dasharray="4 4" stroke-width="1" />';
+    var actPath = points.map(function(p, i) { return (i === 0 ? 'M' : 'L') + xOf(i).toFixed(1) + ',' + yOf(p.actual).toFixed(1); }).join(' ');
+    var rulePath = points[0].rule != null ? points.map(function(p, i) { return (i === 0 ? 'M' : 'L') + xOf(i).toFixed(1) + ',' + yOf(p.rule).toFixed(1); }).join(' ') : '';
+
+    var bandSvg = '';
+    if (points.some(function(p) { return p.high != null; })) {
+      var upper = points.map(function(p, i) { return xOf(i).toFixed(1) + ',' + yOf(p.high != null ? p.high : p.actual).toFixed(1); }).join(' ');
+      var lower = points.slice().reverse().map(function(p, ri) {
+        var i = points.length - 1 - ri;
+        return xOf(i).toFixed(1) + ',' + yOf(p.low != null ? p.low : p.actual).toFixed(1);
+      }).join(' ');
+      bandSvg = '<polygon points="' + upper + ' ' + lower + '" fill="rgba(56,189,248,0.12)" />';
+    }
+
+    var xLabels = '', step = Math.max(1, Math.floor(points.length / 6));
+    points.forEach(function(p, i) {
+      if (i === 0 || i === points.length - 1 || i % step === 0) {
+        xLabels += '<text x="' + xOf(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">' + esc(p.shortLabel) + '</text>';
+      }
+    });
+
+    var dataAttr = esc(JSON.stringify(points.map(function(p, i) {
+      return { x: Number(xOf(i).toFixed(1)), ya: Number(yOf(p.actual).toFixed(1)), yr: p.rule != null ? Number(yOf(p.rule).toFixed(1)) : null, label: p.label, actual: p.actual, rule: p.rule, delta: p.delta };
+    })));
+
+    return '<div class="chart-box" data-chart-box="1" data-base="' + baseVal + '" data-points="' + dataAttr + '">' +
+      '<div class="chart-hud" data-chart-hud="1">' +
+        '<span class="muted">Hover or scrub chart to inspect point</span>' +
+        '<span class="mono" style="margin-left:auto;">Last ' + esc(labelPrefix) + ': <strong class="' + (points[points.length - 1].actual >= baseVal ? 'pos' : 'neg') + '">' + fmtMoney(points[points.length - 1].actual, baseVal === 0) + '</strong></span>' +
+      '</div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;background:#0a101c;border-radius:8px;border:1px solid #1e293b;">' +
+        gridLines + baseLine + bandSvg +
+        (rulePath ? '<path d="' + rulePath + '" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4" />' : '') +
+        '<path d="' + actPath + '" fill="none" stroke="#38bdf8" stroke-width="2.4" />' +
+        xLabels +
+        '<line class="ch-line hidden" x1="0" y1="' + PT + '" x2="0" y2="' + (H - PB) + '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />' +
+        '<circle class="ch-dot-a hidden" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#080c14" stroke-width="2" />' +
+        '<circle class="ch-dot-r hidden" cx="0" cy="0" r="4.5" fill="#10b981" stroke="#080c14" stroke-width="2" />' +
+      '</svg></div>';
+  }
+
+  function bindCharts() {
+    document.querySelectorAll('[data-chart-box="1"]').forEach(function(box) {
+      var pts = JSON.parse(box.getAttribute('data-points') || '[]');
+      var baseVal = Number(box.getAttribute('data-base') || 0);
+      var svg = box.querySelector('svg'), hud = box.querySelector('[data-chart-hud="1"]');
+      var line = box.querySelector('.ch-line'), dotA = box.querySelector('.ch-dot-a'), dotR = box.querySelector('.ch-dot-r');
+      if (!svg || !pts.length) return;
+
+      function updateAt(clientX) {
+        var rect = svg.getBoundingClientRect();
+        var sx = ((clientX - rect.left) / rect.width) * 900;
+        var best = pts[0], bestD = Infinity;
+        for (var i = 0; i < pts.length; i++) {
+          var d = Math.abs(pts[i].x - sx);
+          if (d < bestD) { bestD = d; best = pts[i]; }
+        }
+        line.setAttribute('x1', best.x); line.setAttribute('x2', best.x); line.classList.remove('hidden');
+        dotA.setAttribute('cx', best.x); dotA.setAttribute('cy', best.ya); dotA.classList.remove('hidden');
+        if (best.yr != null) { dotR.setAttribute('cx', best.x); dotR.setAttribute('cy', best.yr); dotR.classList.remove('hidden'); }
+        hud.innerHTML =
+          '<span class="mono"><strong>' + esc(best.label) + '</strong></span>' +
+          '<span class="mono sky">Actual: <strong>' + fmtMoney(best.actual, baseVal === 0) + '</strong></span>' +
+          (best.rule != null ? '<span class="mono pos">Rule-Following: <strong>' + fmtMoney(best.rule, baseVal === 0) + '</strong></span>' : '') +
+          (best.delta != null ? '<span class="mono ' + (best.delta >= 0 ? 'pos' : 'neg') + '">Trade: ' + fmtMoney(best.delta, true) + '</span>' : '');
+      }
+      svg.addEventListener('mousemove', function(e) { updateAt(e.clientX); });
+      svg.addEventListener('touchmove', function(e) { if (e.touches[0]) updateAt(e.touches[0].clientX); }, { passive: true });
+      svg.addEventListener('mouseleave', function() {
+        line.classList.add('hidden'); dotA.classList.add('hidden'); dotR.classList.add('hidden');
+      });
+    });
+  }
+
+  function renderTopbar(acc) {
+    var dirty = acc.dirtyCount || 0;
+    var backupCls = dirty > 0 ? 'btn btn-amber' : (acc.lastBackup ? 'btn btn-green' : 'btn');
+    var backupTxt = dirty > 0 ? ('Export / Backup (' + dirty + ' unsaved)') : (acc.lastBackup ? 'Export / Backup (Saved)' : 'Export / Backup');
+    var tabs = [
+      ['dashboard', 'Dashboard'],
+      ['calendar', 'Scorecard Calendar'],
+      ['projection', 'Projection Calendar'],
+      ['journal', 'Trade Journal'],
+      ['report', 'Friday Report Card'],
+      ['rules', 'Rules & Setup']
+    ];
+    return '<div class="topbar"><div class="topbar-row">' +
+      '<div class="brand">' +
+        '<div class="brand-mark">DE</div>' +
+        '<div><div class="brand-title">DisciplineEdge Terminal</div><div class="brand-sub">' + esc(acc.name) + '</div></div>' +
+        '<span class="cme-badge">CME Globex 6:00 PM EST</span>' +
+      '</div>' +
+      '<div class="controls">' +
+        '<select class="sel" data-action="switch-account">' +
+          state.accounts.map(function(a) { return '<option value="' + esc(a.id) + '"' + (a.id === acc.id ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') +
+        '</select>' +
+        '<div class="seg" title="Balance display mode">' +
+          '<button class="' + (state.balanceMode === 'real' ? 'active' : '') + '" data-action="set-bal-mode" data-val="real">Real Cap ($' + Number(acc.realCapital).toLocaleString() + ')</button>' +
+          '<button class="' + (state.balanceMode === 'profit' ? 'active' : '') + '" data-action="set-bal-mode" data-val="profit">Profit Only</button>' +
+          '<button class="' + (state.balanceMode === 'nominal' ? 'active' : '') + '" data-action="set-bal-mode" data-val="nominal">Nominal ($' + Math.round(acc.nominalStart / 1000) + 'K)</button>' +
+        '</div>' +
+        '<div class="seg" title="Net vs Gross P&L">' +
+          '<button class="' + (state.pnlMode === 'net' ? 'active' : '') + '" data-action="set-pnl-mode" data-val="net">NET</button>' +
+          '<button class="' + (state.pnlMode === 'gross' ? 'active' : '') + '" data-action="set-pnl-mode" data-val="gross">GROSS</button>' +
+        '</div>' +
+        '<button class="btn btn-primary" data-action="open-add-trade">+ Log Trade</button>' +
+        '<button class="' + backupCls + '" data-action="open-export-modal">' + backupTxt + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="nav-tabs">' +
+      tabs.map(function(t) {
+        return '<button class="tab-btn ' + (state.tab === t[0] ? 'active' : '') + '" data-action="set-tab" data-val="' + t[0] + '">' + t[1] + '</button>';
+      }).join('') +
+    '</div></div>';
+  }
+
+  function renderDashboard(acc, data) {
+    var base = capitalBase(acc);
+    var curBal = round2(base + data.activeTotal);
+    var retPct = base > 0 ? (data.activeTotal / base) * 100 : 0;
+    var hideBal = state.balanceMode === 'profit';
+
+    var pts = [{ shortLabel: 'Start', label: 'Starting Baseline', actual: base, rule: base, delta: 0 }];
+    data.grouped.forEach(function(g, i) {
+      var aVal = round2(base + (state.pnlMode === 'net' ? g.cumActualNet : g.cumActualGross));
+      var rVal = round2(base + (state.pnlMode === 'net' ? g.cumRuleNet : g.cumRuleGross));
+      pts.push({
+        shortLabel: g.cmeDate.slice(5),
+        label: '#' + (i + 1) + ' ' + fmtTimeShort(g.entryTime) + ' (' + g.direction + ' ' + g.qty + ')',
+        actual: aVal, rule: rVal, delta: activePnl(g)
+      });
+    });
+
+    var balCard = hideBal ? '' :
+      '<div class="card">' +
+        '<div class="card-head" style="margin-bottom:2px;"><span class="card-title">' + esc(capitalLabel(acc)) + '</span><button class="btn" style="padding:2px 6px;font-size:10px;" data-action="set-bal-mode" data-val="profit">Hide Balance</button></div>' +
+        '<div class="kpi-val mono">' + fmtMoney(curBal, false) + '</div>' +
+        '<div class="kpi-sub mono">' + fmtPct(retPct, true) + ' on $' + base.toLocaleString() + ' base</div>' +
+      '</div>';
+
+    var profitCard =
+      '<div class="card">' +
+        '<div class="card-head" style="margin-bottom:2px;"><span class="card-title">' + (state.pnlMode === 'net' ? 'Net Profit' : 'Gross Profit') + '</span>' +
+        (hideBal ? '<button class="btn" style="padding:2px 6px;font-size:10px;" data-action="set-bal-mode" data-val="real">Show $' + Number(acc.realCapital).toLocaleString() + ' Cap</button>' : '<span class="pill pill-muted">' + state.pnlMode.toUpperCase() + '</span>') +
+        '</div>' +
+        '<div class="kpi-val mono ' + (data.activeTotal >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(data.activeTotal, true) + '</div>' +
+        '<div class="kpi-sub mono">Gross ' + fmtMoney(data.totGross, true) + ' | Fees -$' + data.totFee.toFixed(2) + ' (' + data.totQty + ' RT)</div>' +
+      '</div>';
+
+    var ruleDiff = round2(data.ruleTotal - data.activeTotal);
+    var pillars = [
+      ['Pillar 1: Active Window (Entry Only)', data.score.p1, 'Entries 8A-12P & 6P-11P EST. Runners held past close have zero penalty.'],
+      ['Pillar 2: 2-Loss Shutoff & Cooldown', data.score.p2, 'Max ' + acc.rules.maxLossesPerDay + ' losses/day & ' + acc.rules.cooldownMinutes + 'm cooldown after any loss.'],
+      ['Pillar 3: Sizing & Concurrent Stack', data.score.p3, 'Sweep-line detects simultaneous open contracts & averaging down.'],
+      ['Pillar 4: Max Stop Discipline', data.score.p4, 'Per-contract gross stop capped at -$' + acc.rules.maxStopPerContract + '/unit.']
+    ];
+
+    return '<div class="grid grid-kpi" style="margin-bottom:12px;">' +
+      balCard + profitCard +
+      '<div class="card"><div class="card-title">Discipline Score</div><div class="kpi-val mono" style="color:' + scoreColor(data.score.total) + ';">' + data.score.total + ' / 100</div><div class="kpi-sub">' + data.grouped.filter(function(g){return g.isClean;}).length + ' / ' + data.grouped.length + ' strict rule-clean setups</div></div>' +
+      '<div class="card"><div class="card-title">Rule-Following Edge</div><div class="kpi-val mono pos">' + fmtMoney(data.ruleTotal, true) + '</div><div class="kpi-sub mono">Rule Leakage: <span class="' + (ruleDiff > 0 ? 'neg' : 'pos') + '">' + fmtMoney(-ruleDiff, true) + '</span></div></div>' +
+      '<div class="card"><div class="card-title">Actual Win Rate</div><div class="kpi-val mono">' + data.grpWinRate.toFixed(1) + '%</div><div class="kpi-sub mono">Grouped: ' + data.grpWinsCount + 'W/' + data.grpLossesCount + 'L | Raw: ' + data.rawWinRate.toFixed(1) + '%</div></div>' +
+    '</div>' +
+
+    '<div class="card" style="margin-bottom:12px;">' +
+      '<div class="card-head">' +
+        '<div><div class="card-title">Equity Curve — Actual (Blue) vs Rule-Following (Dashed Green)</div></div>' +
+        '<div class="muted mono" style="font-size:11px;">View: ' + esc(capitalLabel(acc)) + ' | ' + state.pnlMode.toUpperCase() + '</div>' +
+      '</div>' +
+      buildEquitySvg(pts, base, hideBal ? 'Profit' : 'Balance') +
+    '</div>' +
+
+    '<div class="grid grid-2">' +
+      '<div class="card">' +
+        '<div class="card-head"><span class="card-title">4-Pillar Diagnostic Engine</span><span class="mono" style="color:' + scoreColor(data.score.total) + ';font-weight:700;">' + data.score.total + '/100</span></div>' +
+        pillars.map(function(p) {
+          var pct = (p[1] / 25) * 100;
+          return '<div style="margin-bottom:11px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;"><strong>' + p[0] + '</strong><span class="mono">' + p[1] + ' / 25</span></div>' +
+            '<div class="bar-wrap"><div class="bar-fill" style="width:' + pct + '%;background:' + scoreColor(pct) + ';"></div></div>' +
+            '<div class="muted" style="font-size:11px;margin-top:3px;">' + p[2] + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card-head"><span class="card-title">Session Performance (Entry Execution Time EST)</span></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>Session Window</th><th class="num">Trades</th><th class="num">Win Rate</th><th class="num">' + state.pnlMode.toUpperCase() + ' P&L</th></tr></thead><tbody>' +
+        data.sessions.map(function(s) {
+          return '<tr><td><strong>' + s.name + '</strong></td><td class="num mono">' + s.count + '</td><td class="num mono">' + (s.count ? s.wr.toFixed(1) + '%' : '-') + '</td><td class="num mono ' + (s.pnl > 0 ? 'pos' : (s.pnl < 0 ? 'neg' : 'muted')) + '">' + fmtMoney(s.pnl, true) + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>' +
+        '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;" class="muted">' +
+          '<strong>Tradeify Exact Audit:</strong> Nominal $' + Number(acc.nominalStart).toLocaleString() + ' + Net ' + fmtMoney(data.totNet, true) + ' = <span class="mono" style="color:var(--text);font-weight:700;">' + fmtMoney(acc.nominalStart + data.totNet, false) + '</span> (' + data.totQty + ' MNQ @ $' + acc.fees.microRT + '/RT).' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderCalendar(acc, data) {
+    var y = state.calYear, m = state.calMonth;
+    var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var cells = [];
+    for (var i = 0; i < firstDow; i++) cells.push(null);
+    for (var d = 1; d <= daysInMonth; d++) cells.push(y + '-' + pad2(m + 1) + '-' + pad2(d));
+    while (cells.length % 7 !== 0) cells.push(null);
+
+    var headers = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat • Weekly'];
+    var gridHtml = headers.map(function(h, idx) {
+      return '<div class="cal-hdr ' + (idx === 6 ? 'sat' : '') + '">' + h + '</div>';
+    }).join('');
+
+    for (var row = 0; row < cells.length; row += 7) {
+      var rowSlice = cells.slice(row, row + 7);
+      var satDate = rowSlice[6];
+      if (!satDate) {
+        for (var j = 5; j >= 0; j--) { if (rowSlice[j]) { satDate = weekSaturday(rowSlice[j]); break; } }
+      }
+      for (var col = 0; col < 7; col++) {
+        var ymd = rowSlice[col];
+        if (col === 6) {
+          var wk = satDate ? data.weekMap[satDate] : null;
+          var dayNum = ymd ? Number(ymd.slice(8)) : '';
+          if (wk) {
+            var wpnl = activePnl(wk);
+            gridHtml += '<div class="cal-cell sat-rollup" data-action="open-week-modal" data-val="' + satDate + '">' +
+              '<div class="cal-date"><span class="vio">WK ROLLUP</span><span>' + (dayNum ? 'Sat ' + dayNum : satDate.slice(5)) + '</span></div>' +
+              '<div class="cal-pnl mono ' + (wpnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(wpnl, true) + '</div>' +
+              '<div><div class="cal-meta mono">Score: <strong style="color:' + scoreColor(wk.score.total) + ';">' + wk.score.total + '/100</strong> • ' + wk.days.length + 'd • ' + wk.trades.length + 't</div>' +
+              '<div class="bar-wrap"><div class="bar-fill" style="width:' + wk.score.total + '%;background:' + scoreColor(wk.score.total) + ';"></div></div></div>' +
+            '</div>';
+          } else {
+            gridHtml += '<div class="cal-cell" style="border-left:3px solid rgba(167,139,250,0.25);opacity:0.55;"><div class="cal-date"><span class="vio">WK</span><span>' + (dayNum || '') + '</span></div><div class="cal-meta">No trades</div></div>';
+          }
+          continue;
+        }
+        if (!ymd) { gridHtml += '<div class="cal-cell empty"></div>'; continue; }
+        var dm = data.dayMap[ymd], dn = Number(ymd.slice(8));
+        if (dm) {
+          var dpnl = activePnl(dm);
+          gridHtml += '<div class="cal-cell active-day ' + (dpnl >= 0 ? 'win-day' : 'loss-day') + '" data-action="open-day-modal" data-val="' + ymd + '">' +
+            '<div class="cal-date"><span>' + dn + '</span><span class="mono" style="color:' + scoreColor(dm.score.total) + ';">' + dm.score.total + '</span></div>' +
+            '<div class="cal-pnl mono ' + (dpnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(dpnl, true) + '</div>' +
+            '<div class="cal-meta mono">' + dm.trades.length + 't (' + dm.wins + 'W/' + dm.losses + 'L) • Max ' + dm.peakConcurrent + 'u' + (dm.runners ? ' • ' + dm.runners + 'R' : '') + '</div>' +
+          '</div>';
+        } else {
+          gridHtml += '<div class="cal-cell"><div class="cal-date"><span>' + dn + '</span></div><div class="cal-meta">Flat</div></div>';
+        }
+      }
+    }
+
+    return '<div class="card">' +
+      '<div class="card-head">' +
+        '<div><div class="card-title">Scorecard Calendar — ' + monthNames[m] + ' ' + y + '</div><div class="muted" style="font-size:11px;">Locked to CME Globex 6:00 PM EST rollover. Click any trading day or Saturday Weekly Rollup for breakdown.</div></div>' +
+        '<div class="controls">' +
+          '<button class="btn" data-action="cal-nav" data-val="-1">Prev Month</button>' +
+          '<button class="btn" data-action="cal-nav" data-val="0">Dec 2026</button>' +
+          '<button class="btn" data-action="cal-nav" data-val="1">Next Month</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cal-grid">' + gridHtml + '</div>' +
+    '</div>';
+  }
+
+  function renderProjection(acc, data) {
+    var p = state.proj;
+    var actualWr = p.winRateSource === 'raw' ? round2(data.rawWinRate) : round2(data.grpWinRate);
+    var activeWr = p.mode === 'actual_wr' ? actualWr : Number(p.customWr);
+    var winU = data.emp.avgWin;
+    var lossU = p.lossModel === 'maxstop' ? data.emp.maxStopLoss : data.emp.avgLoss;
+    var mult = Number(p.contracts || 1);
+    var evPerTrade = round2(((activeWr / 100) * winU + (1 - activeWr / 100) * lossU) * mult);
+    var evWeek = round2(evPerTrade * Number(p.tradesPerWeek || 12));
+
+    var base = capitalBase(acc);
+    var curEq = round2(base + data.activeTotal);
+    var dayTotals = 0, totW = 0, totL = 0, running = curEq;
+    var projPts = [{ shortLabel: 'Dec 10', label: 'Current (' + capitalLabel(acc) + ')', actual: curEq, low: curEq, high: curEq, delta: 0 }];
+
+    var dayCards = p.days.map(function(day, idx) {
+      var tpl = PROJ_TEMPLATES.find(function(t) { return t.id === day.tpl; }) || PROJ_TEMPLATES[0];
+      var pnl = round2((tpl.w * winU + tpl.l * lossU) * mult);
+      dayTotals = round2(dayTotals + pnl);
+      totW += tpl.w; totL += tpl.l;
+      running = round2(running + pnl);
+      var lowStep = round2(curEq + ((idx + 1) / 5) * Math.min(dayTotals, evWeek * 0.65));
+      var highStep = round2(curEq + ((idx + 1) / 5) * Math.max(dayTotals, round2((data.emp.wr / 100 * winU + (1 - data.emp.wr / 100) * lossU) * 13 * mult)));
+      projPts.push({ shortLabel: day.date.slice(5), label: day.label + ' (' + tpl.w + 'W/' + tpl.l + 'L)', actual: running, low: lowStep, high: highStep, delta: pnl });
+      return '<div class="proj-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + day.label + '</strong><span class="pill pill-green">100/100</span></div>' +
+        '<div class="kpi-val mono ' + (pnl >= 0 ? 'pos' : 'neg') + '" style="font-size:18px;">' + fmtMoney(pnl, true) + '</div>' +
+        '<div class="mono" style="font-size:11px;">' + tpl.w + 'W / ' + tpl.l + 'L • ' + mult + ' MNQ</div>' +
+        '<div class="muted" style="font-size:10px;">' + esc(tpl.note) + '</div>' +
+        '<select class="sel" style="font-size:11px;margin-top:4px;" data-action="set-proj-day" data-idx="' + idx + '">' +
+          PROJ_TEMPLATES.map(function(t) { return '<option value="' + t.id + '"' + (t.id === day.tpl ? ' selected' : '') + '>' + esc(t.label) + '</option>'; }).join('') +
+        '</select>' +
+      '</div>';
+    }).join('');
+
+    var schedTrades = totW + totL;
+    var schedWr = schedTrades ? (totW / schedTrades) * 100 : 0;
+    var endBal = round2(curEq + dayTotals);
+    var endProfit = round2(data.activeTotal + dayTotals);
+    var targetPct = Math.min(100, Math.max(0, (endProfit / Number(acc.targetProfit || 3000)) * 100));
+
+    return '<div class="grid grid-4" style="margin-bottom:12px;">' +
+      '<div class="card"><div class="card-title">Active Win Rate Model</div><div class="kpi-val mono sky">' + activeWr.toFixed(1) + '%</div><div class="kpi-sub">Actual Grouped: ' + data.grpWinRate.toFixed(1) + '% | Raw: ' + data.rawWinRate.toFixed(1) + '%</div></div>' +
+      '<div class="card"><div class="card-title">Rule-Compliant EV / Trade</div><div class="kpi-val mono ' + (evPerTrade >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(evPerTrade, true) + '</div><div class="kpi-sub mono">Win ' + fmtMoney(winU * mult, true) + ' | Loss ' + fmtMoney(lossU * mult, true) + '</div></div>' +
+      '<div class="card"><div class="card-title">Mathematical Weekly EV (' + p.tradesPerWeek + 't)</div><div class="kpi-val mono ' + (evWeek >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(evWeek, true) + '</div><div class="kpi-sub mono">Projected ' + (state.balanceMode === 'profit' ? 'Total Profit' : 'End Balance') + ': ' + fmtMoney(round2(curEq + evWeek), state.balanceMode === 'profit') + '</div></div>' +
+      '<div class="card"><div class="card-title">Calendar Schedule Total</div><div class="kpi-val mono ' + (dayTotals >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(dayTotals, true) + '</div><div class="kpi-sub mono">' + totW + 'W/' + totL + 'L (' + schedWr.toFixed(1) + '% WR) • Target: ' + targetPct.toFixed(0) + '%</div></div>' +
+    '</div>' +
+
+    '<div class="card" style="margin-bottom:12px;">' +
+      '<div class="card-head"><span class="card-title">Scenario & Custom Win Rate Controls</span>' +
+        '<div class="controls">' +
+          '<button class="btn ' + (p.mode === 'actual_wr' ? 'btn-primary' : '') + '" data-action="proj-preset" data-val="actual_wr">Sync Actual WR (' + actualWr.toFixed(1) + '%)</button>' +
+          '<button class="btn ' + (p.mode === 'conservative' ? 'btn-primary' : '') + '" data-action="proj-preset" data-val="conservative">Conservative (58%)</button>' +
+          '<button class="btn ' + (p.mode === 'base' ? 'btn-primary' : '') + '" data-action="proj-preset" data-val="base">Base (69%)</button>' +
+          '<button class="btn ' + (p.mode === 'empirical' ? 'btn-primary' : '') + '" data-action="proj-preset" data-val="empirical">Empirical Clean (' + data.emp.wr.toFixed(1) + '%)</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid grid-4" style="align-items:end;">' +
+        '<div class="field"><label>Custom Win Rate (' + activeWr.toFixed(1) + '%)</label><input type="range" min="25" max="95" step="0.5" value="' + activeWr + '" data-action="proj-wr-slider" style="width:100%;" /></div>' +
+        '<div class="field"><label>Actual WR Source</label><select class="sel" style="width:100%;" data-action="proj-wr-source"><option value="grouped"' + (p.winRateSource === 'grouped' ? ' selected' : '') + '>Grouped Positions (' + data.grpWinRate.toFixed(1) + '%)</option><option value="raw"' + (p.winRateSource === 'raw' ? ' selected' : '') + '>Raw CSV Fills (' + data.rawWinRate.toFixed(1) + '%)</option></select></div>' +
+        '<div class="field"><label>Contracts / Setup & Weekly Volume</label><div style="display:flex;gap:6px;"><select class="sel" data-action="proj-contracts">' + [1,2,3].map(function(c){ return '<option value="' + c + '"' + (mult === c ? ' selected' : '') + '>' + c + ' MNQ</option>'; }).join('') + '</select><input class="inp mono" type="number" min="5" max="25" value="' + p.tradesPerWeek + '" data-action="proj-tpw" style="width:78px;" title="Trades per week" /></div></div>' +
+        '<div class="field"><label>Loss Stress Model</label><select class="sel" style="width:100%;" data-action="proj-loss-model"><option value="avg"' + (p.lossModel === 'avg' ? ' selected' : '') + '>Empirical Rule Avg (' + fmtMoney(data.emp.avgLoss, true) + '/u)</option><option value="maxstop"' + (p.lossModel === 'maxstop' ? ' selected' : '') + '>Max Stop Cap (' + fmtMoney(data.emp.maxStopLoss, true) + '/u)</option></select></div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card" style="margin-bottom:12px;">' +
+      '<div class="card-head"><span class="card-title">Next Week Projection Calendar (Mon Dec 14 — Sat Dec 19 Rollup)</span><span class="muted" style="font-size:11px;">100% Rule Compliance: Active Window Entry Only • Max 2 Losses/Day • -$250 Stop Cap</span></div>' +
+      '<div class="proj-grid">' + dayCards +
+        '<div class="proj-card rollup">' +
+          '<div style="display:flex;justify-content:space-between;"><strong class="vio">Sat Dec 19</strong><span class="pill pill-violet">WK ROLLUP</span></div>' +
+          '<div class="kpi-val mono ' + (dayTotals >= 0 ? 'pos' : 'neg') + '" style="font-size:19px;">' + fmtMoney(dayTotals, true) + '</div>' +
+          '<div class="mono" style="font-size:11px;">' + (state.balanceMode === 'profit' ? 'Cum Profit: ' : 'End Cap: ') + '<strong>' + fmtMoney(endBal, state.balanceMode === 'profit') + '</strong></div>' +
+          '<div class="muted" style="font-size:10px;">$3K Profit Target Progress: ' + targetPct.toFixed(1) + '%</div>' +
+          '<div class="bar-wrap"><div class="bar-fill" style="width:' + targetPct + '%;background:var(--violet);"></div></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card"><div class="card-head"><span class="card-title">Projected Trajectory (Current Dec 10 to Fri Dec 18)</span></div>' +
+      buildEquitySvg(projPts, base, state.balanceMode === 'profit' ? 'Projected Profit' : 'Projected Balance') +
+    '</div>';
+  }
+
+  function renderJournal(acc, data) {
+    var isRaw = state.journalView === 'raw';
+    var q = (state.journalSearch || '').trim().toLowerCase();
+    var allTags = DEFAULT_TAGS.slice();
+    acc.trades.forEach(function(t) { (t.tags || []).forEach(function(tg) { if (allTags.indexOf(tg) === -1) allTags.push(tg); }); });
+
+    var rows = isRaw ? data.fills : data.grouped;
+    var filtered = rows.filter(function(r) {
+      if (state.journalTag !== 'ALL' && (r.tags || []).indexOf(state.journalTag) === -1) return false;
+      if (!q) return true;
+      return (r.cmeDate + ' ' + r.symbol + ' ' + r.direction + ' ' + r.session + ' ' + (r.notes || '') + ' ' + (r.tags || []).join(' ')).toLowerCase().indexOf(q) !== -1;
+    });
+
+    var fQty = filtered.reduce(function(s, r) { return s + r.qty; }, 0);
+    var fGross = round2(filtered.reduce(function(s, r) { return s + r.grossPnl; }, 0));
+    var fFee = round2(filtered.reduce(function(s, r) { return s + r.fee; }, 0));
+    var fNet = round2(filtered.reduce(function(s, r) { return s + r.netPnl; }, 0));
+
+    var bodyHtml = filtered.map(function(r) {
+      var editAttr = isRaw ? ('data-action="open-edit-fill" data-val="' + esc(r.id) + '"') : ('data-action="open-edit-group" data-val="' + esc(r.groupId) + '"');
+      var badges = '';
+      if (!isRaw) {
+        if (r.isRunner) badges += '<span class="pill pill-blue" style="margin-right:4px;">Runner</span>';
+        if (r.isClean) badges += '<span class="pill pill-green">Clean</span>';
+        else r.breaks.forEach(function(b) { badges += '<span class="pill pill-red" style="margin-right:3px;">' + esc(b.label) + '</span>'; });
+      } else {
+        badges = '<span class="mono muted" style="font-size:10px;">' + esc(r.buyFillId || r.id) + '</span>';
+      }
+      var tvLink = r.tvUrl ? ' <a href="' + esc(r.tvUrl) + '" target="_blank" rel="noopener" class="pill pill-violet" onclick="event.stopPropagation();">TV</a>' : '';
+      return '<tr class="clickable" ' + editAttr + '>' +
+        '<td class="mono">' + esc(r.cmeDate) + '</td>' +
+        '<td class="mono">' + fmtTimeShort(r.entryTime) + '</td>' +
+        '<td><strong>' + esc(r.symbol) + '</strong> <span class="pill ' + (r.direction === 'Long' ? 'pill-green' : 'pill-red') + '">' + esc(r.direction) + '</span>' + (!isRaw && r.fills.length > 1 ? ' <span class="pill pill-muted">' + r.fills.length + ' fills</span>' : '') + '</td>' +
+        '<td class="num mono">' + r.qty + '</td>' +
+        '<td class="num mono">' + Number(r.entryPrice).toFixed(2) + ' / ' + Number(r.exitPrice).toFixed(2) + '</td>' +
+        '<td class="num mono ' + (r.grossPnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(r.grossPnl, true) + '</td>' +
+        '<td class="num mono muted">-$' + r.fee.toFixed(2) + '</td>' +
+        '<td class="num mono ' + (r.netPnl >= 0 ? 'pos' : 'neg') + '"><strong>' + fmtMoney(r.netPnl, true) + '</strong></td>' +
+        '<td>' + badges + tvLink + '</td>' +
+        '<td class="num"><button class="btn" style="padding:3px 8px;" ' + editAttr + '>Edit</button></td>' +
+      '</tr>';
+    }).join('');
+
+    var exactOk = (q === '' && state.journalTag === 'ALL') && (fNet === data.totNet && fGross === data.totGross && fQty === data.totQty);
+
+    return '<div class="card">' +
+      '<div class="card-head">' +
+        '<div><div class="card-title">Trade Journal & Reconciliation Ledger</div><div class="muted" style="font-size:11px;">Click any row or Edit button to modify prices, timestamps, fills, tags, or TradingView URLs.</div></div>' +
+        '<div class="controls">' +
+          '<div class="seg">' +
+            '<button class="' + (!isRaw ? 'active' : '') + '" data-action="set-journal-view" data-val="grouped">Grouped (' + data.grouped.length + ')</button>' +
+            '<button class="' + (isRaw ? 'active' : '') + '" data-action="set-journal-view" data-val="raw">Raw Fills (' + data.fills.length + ')</button>' +
+          '</div>' +
+          '<input id="journal-search-input" class="inp" type="text" placeholder="Filter date, side, notes..." value="' + esc(state.journalSearch) + '" data-action="journal-search" style="width:180px;" />' +
+          '<select class="sel" data-action="journal-tag"><option value="ALL">All Tags</option>' +
+            allTags.map(function(t) { return '<option value="' + esc(t) + '"' + (state.journalTag === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') +
+          '</select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="table-wrap"><table>' +
+        '<thead><tr><th>CME Date</th><th>Entry (EST)</th><th>Instrument / Side</th><th class="num">Qty</th><th class="num">Entry / Exit</th><th class="num">Gross</th><th class="num">Fees</th><th class="num">Net</th><th>Audit / Flags</th><th class="num">Action</th></tr></thead>' +
+        '<tbody>' + (bodyHtml || '<tr><td colspan="10" class="muted" style="text-align:center;padding:20px;">No matching trades.</td></tr>') + '</tbody>' +
+        '<tfoot><tr>' +
+          '<td colspan="3">RECONCILIATION TOTAL (' + filtered.length + ' rows) ' + (exactOk ? '<span class="pill pill-green" style="margin-left:6px;">EXACT MATCH</span>' : '') + '</td>' +
+          '<td class="num mono">' + fQty + '</td>' +
+          '<td class="num muted mono">Bal: ' + fmtMoney(acc.nominalStart + data.totNet, false) + '</td>' +
+          '<td class="num mono ' + (fGross >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(fGross, true) + '</td>' +
+          '<td class="num mono muted">-$' + fFee.toFixed(2) + '</td>' +
+          '<td class="num mono ' + (fNet >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(fNet, true) + '</td>' +
+          '<td colspan="2" class="muted mono" style="font-size:10px;">@ $' + acc.fees.microRT + '/RT Micro</td>' +
+        '</tr></tfoot>' +
+      '</table></div>' +
+    '</div>';
+  }
+
+  function renderReport(acc, data) {
+    if (!data.weeks.length) return '<div class="card">No weekly trading data available yet.</div>';
+    var selSat = state.reportWeek && data.weekMap[state.reportWeek] ? state.reportWeek : data.weeks[data.weeks.length - 1].weekSat;
+    var wk = data.weekMap[selSat];
+    var wpnl = activePnl(wk);
+    var breakCounts = {};
+    wk.trades.forEach(function(g) { g.breaks.forEach(function(b) { breakCounts[b.code] = (breakCounts[b.code] || 0) + 1; }); });
+    var topLeak = Object.keys(breakCounts).sort(function(a, b) { return breakCounts[b] - breakCounts[a]; })[0] || 'NONE';
+
+    return '<div class="card" style="margin-bottom:12px;">' +
+      '<div class="card-head">' +
+        '<div><div class="card-title">Friday Executive Report Card</div><div class="muted" style="font-size:11px;">Weekly audit ending Saturday ' + esc(wk.weekSat) + ' (CME Globex 6:00 PM EST)</div></div>' +
+        '<select class="sel" data-action="set-report-week">' +
+          data.weeks.map(function(w) { return '<option value="' + w.weekSat + '"' + (w.weekSat === wk.weekSat ? ' selected' : '') + '>Week Ending Sat ' + w.weekSat + ' (' + fmtMoney(activePnl(w), true) + ')</option>'; }).join('') +
+        '</select>' +
+      '</div>' +
+      '<div class="grid grid-4" style="margin-bottom:14px;">' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Weekly ' + state.pnlMode.toUpperCase() + ' P&L</div><div class="kpi-val mono ' + (wpnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(wpnl, true) + '</div><div class="kpi-sub mono">Fees: -$' + wk.fee.toFixed(2) + ' (' + wk.qty + ' MNQ)</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Weekly Discipline Score</div><div class="kpi-val mono" style="color:' + scoreColor(wk.score.total) + ';">' + wk.score.total + ' / 100</div><div class="kpi-sub">P1:' + wk.score.p1 + ' P2:' + wk.score.p2 + ' P3:' + wk.score.p3 + ' P4:' + wk.score.p4 + '</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Weekly Win Rate</div><div class="kpi-val mono">' + (wk.trades.length ? ((wk.wins / wk.trades.length) * 100).toFixed(1) : '0.0') + '%</div><div class="kpi-sub mono">' + wk.wins + 'W / ' + wk.losses + 'L across ' + wk.days.length + ' sessions</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Primary Rule Leak</div><div class="kpi-val mono warn" style="font-size:16px;padding-top:4px;">' + esc(topLeak) + '</div><div class="kpi-sub">' + (breakCounts[topLeak] || 0) + ' occurrences this week</div></div>' +
+      '</div>' +
+      '<div class="table-wrap"><table><thead><tr><th>CME Session</th><th class="num">Trades</th><th class="num">Contracts</th><th class="num">Peak Stack</th><th class="num">Score</th><th class="num">Gross</th><th class="num">Fees</th><th class="num">Net</th></tr></thead><tbody>' +
+      wk.days.map(function(d) {
+        return '<tr class="clickable" data-action="open-day-modal" data-val="' + d.date + '"><td class="mono"><strong>' + d.date + '</strong></td><td class="num mono">' + d.trades.length + ' (' + d.wins + 'W/' + d.losses + 'L)</td><td class="num mono">' + d.qty + '</td><td class="num mono">' + d.peakConcurrent + 'u</td><td class="num mono" style="color:' + scoreColor(d.score.total) + ';"><strong>' + d.score.total + '/100</strong></td><td class="num mono ' + (d.grossPnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(d.grossPnl, true) + '</td><td class="num mono muted">-$' + d.fee.toFixed(2) + '</td><td class="num mono ' + (d.netPnl >= 0 ? 'pos' : 'neg') + '"><strong>' + fmtMoney(d.netPnl, true) + '</strong></td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+    '</div>';
+  }
+
+  function renderRules(acc) {
+    return (!storagePersistent ? '<div class="banner banner-amber"><strong>Sandbox Storage Detected:</strong> This browser frame restricts persistent localStorage. Use <strong>Export / Backup</strong> to copy your JSON snapshot before closing, or open this HTML file locally / on a fixed HTTPS host.</div>' : '') +
+    '<div class="grid grid-2">' +
+      '<div class="card">' +
+        '<div class="card-head"><span class="card-title">Tradovate CSV Import (3-Tier Deduplication)</span></div>' +
+        '<p class="muted" style="margin-top:0;">Upload Tradovate <code>Performance.csv</code>. Deduplication checks (1) Buy+Sell Fill IDs, (2) Exact Entry/Exit/Qty/Price, and (3) Fuzzy Timestamp+PnL hash.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">' +
+          '<input type="file" id="csv-file-input" accept=".csv,text/csv" class="inp" />' +
+          '<button class="btn btn-primary" data-action="import-csv">Import CSV</button>' +
+          '<button class="btn" data-action="test-dedup">Test Overlapping CSV</button>' +
+        '</div>' +
+        '<div id="csv-status" class="muted mono" style="font-size:11px;"></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<div class="card-head"><span class="card-title">Account Parameters, Fees & Rules</span></div>' +
+        '<form id="rules-form">' +
+          '<div class="form-grid">' +
+            '<div class="field"><label>Account Label</label><input class="inp" name="name" value="' + esc(acc.name) + '" /></div>' +
+            '<div class="field"><label>Real Capital Base ($)</label><input class="inp mono" type="number" step="0.01" name="realCapital" value="' + acc.realCapital + '" /></div>' +
+            '<div class="field"><label>Nominal Account Size ($)</label><input class="inp mono" type="number" step="0.01" name="nominalStart" value="' + acc.nominalStart + '" /></div>' +
+            '<div class="field"><label>Profit Target ($)</label><input class="inp mono" type="number" step="0.01" name="targetProfit" value="' + acc.targetProfit + '" /></div>' +
+            '<div class="field"><label>Micro Fee / RT ($)</label><input class="inp mono" type="number" step="0.01" name="microRT" value="' + acc.fees.microRT + '" /></div>' +
+            '<div class="field"><label>E-Mini Fee / RT ($)</label><input class="inp mono" type="number" step="0.01" name="miniRT" value="' + acc.fees.miniRT + '" /></div>' +
+            '<div class="field"><label>Max Losses / Day</label><input class="inp mono" type="number" name="maxLossesPerDay" value="' + acc.rules.maxLossesPerDay + '" /></div>' +
+            '<div class="field"><label>Max Stop / Contract ($)</label><input class="inp mono" type="number" name="maxStopPerContract" value="' + acc.rules.maxStopPerContract + '" /></div>' +
+          '</div>' +
+          '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="submit" class="btn btn-primary">Save Settings</button>' +
+            '<button type="button" class="btn" data-action="create-account">+ New Account Profile</button>' +
+            '<button type="button" class="btn btn-red" data-action="reset-account">Reset Account Trades</button>' +
+          '</div>' +
+        '</form>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function openModal(html) {
+    document.getElementById('modal-root').innerHTML = '<div class="modal-backdrop" data-action="close-modal-bg"><div class="modal">' + html + '</div></div>';
+  }
+  function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+
+  function openExportModal() {
+    var acc = getAccount();
+    var jsonStr = JSON.stringify(state, null, 2);
+    try {
+      var blob = new Blob([jsonStr], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'discipline_edge_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      acc.dirtyCount = 0;
+      acc.lastBackup = new Date().toISOString();
+      saveState();
+      render();
+    } catch (e) {}
+
+    openModal(
+      '<div class="modal-head"><div class="modal-title">Export, Backup & Google Sites Embed Utility</div><button class="btn" data-action="close-modal">Close</button></div>' +
+      '<div class="banner banner-blue"><strong>Sandbox-Proof Export:</strong> If Google Sites blocks automatic file downloads, use <strong>1-Click Copy JSON Backup</strong> to save your state and paste it back anytime.</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+        '<button class="btn btn-primary" data-action="copy-json-backup">1-Click Copy JSON Backup</button>' +
+        '<button class="btn btn-green" data-action="download-json-again">Download .JSON File</button>' +
+        '<button class="btn" data-action="copy-full-html">Copy Full HTML</button>' +
+      '</div>' +
+      '<div class="field" style="margin-bottom:12px;">' +
+        '<label>JSON State Snapshot (Copy to save, or paste a saved JSON here to restore)</label>' +
+        '<textarea id="export-json-box" class="inp mono" rows="9" style="font-size:11px;">' + esc(jsonStr) + '</textarea>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+          '<button class="btn btn-amber" data-action="restore-from-textarea">Restore From Box Above</button>' +
+          '<input type="file" id="restore-json-file" accept=".json,application/json" class="inp" style="max-width:210px;" />' +
+          '<button class="btn" data-action="restore-from-file">Load .JSON File</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function copyTextRobust(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { showToast(successMsg); }, function() { fallbackCopy(text, successMsg); });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Select text manually and press Ctrl+C / Cmd+C'); }
+    document.body.removeChild(ta);
+  }
+
+  function updateEditPreview() {
+    var form = document.getElementById('trade-edit-form');
+    var bar = document.getElementById('edit-preview-bar');
+    if (!form || !bar) return;
+    var acc = getAccount(), f = form.elements;
+    var fill = { symbol: f.symbol.value, qty: Math.max(1, parseInt(f.qty.value, 10) || 1), grossPnl: round2(parseFloat(f.grossPnl.value) || 0) };
+    var feeEst = feeForFill(acc, fill);
+    var netEst = round2(fill.grossPnl - feeEst);
+    bar.innerHTML = 'CME Date: <strong class="mono">' + cmeSessionDate(f.entryTime.value) + '</strong> | Session: <strong>' + getSessionBlock(f.entryTime.value) + '</strong> | Est Fee: <strong class="mono">-$' + feeEst.toFixed(2) + '</strong> | Net: <strong class="mono ' + (netEst >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(netEst, true) + '</strong>';
+  }
+
+  function openTradeEditor(fillId, groupObj) {
+    var acc = getAccount();
+    var isNew = !fillId && !groupObj;
+    var activeFill = null;
+    if (isNew) {
+      activeFill = {
+        id: 'manual_' + Date.now(), symbol: 'MNQZ6', direction: 'Long', qty: 1,
+        entryPrice: 26500.00, exitPrice: 26550.00,
+        entryTime: '2026-12-11T09:30:00', exitTime: '2026-12-11T09:45:00',
+        grossPnl: 100.00, buyFillId: '', sellFillId: '', tags: [], tvUrl: '', notes: ''
+      };
+    } else if (groupObj) {
+      activeFill = acc.trades.find(function(t) { return t.id === (fillId || groupObj.fills[0].id); }) || groupObj.fills[0];
+    } else {
+      activeFill = acc.trades.find(function(t) { return t.id === fillId; });
+    }
+    if (!activeFill) return;
+
+    var splitBar = '';
+    if (groupObj && groupObj.fills.length > 1) {
+      splitBar = '<div style="margin-bottom:10px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;">' +
+        '<div class="muted" style="font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Split Fills In This Group (' + groupObj.fills.length + ' fills • ' + groupObj.qty + ' MNQ)</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          groupObj.fills.map(function(f, i) {
+            var act = f.id === activeFill.id ? 'btn-primary' : '';
+            return '<button type="button" class="btn ' + act + '" data-action="select-group-fill" data-gid="' + esc(groupObj.groupId) + '" data-fid="' + esc(f.id) + '">Fill #' + (i + 1) + ' (' + f.qty + 'u • ' + fmtMoney(f.grossPnl, true) + ')</button>';
+          }).join('') +
+        '</div></div>';
+    }
+
+    var feeEst = feeForFill(acc, activeFill);
+    var netEst = round2(activeFill.grossPnl - feeEst);
+
+    openModal(
+      '<div class="modal-head"><div class="modal-title">' + (isNew ? 'Log New Trade Fill' : 'Edit Trade Fill') + '</div><button class="btn" data-action="close-modal">Close</button></div>' +
+      splitBar +
+      '<form id="trade-edit-form" data-is-new="' + (isNew ? '1' : '0') + '" data-fid="' + esc(activeFill.id) + '" data-gid="' + esc(groupObj ? groupObj.groupId : '') + '">' +
+        '<div class="form-grid">' +
+          '<div class="field"><label>Symbol</label><input class="inp mono" name="symbol" value="' + esc(activeFill.symbol) + '" required /></div>' +
+          '<div class="field"><label>Side</label><select class="sel" name="direction"><option value="Long"' + (activeFill.direction === 'Long' ? ' selected' : '') + '>Long</option><option value="Short"' + (activeFill.direction === 'Short' ? ' selected' : '') + '>Short</option></select></div>' +
+          '<div class="field"><label>Contracts (Qty)</label><input class="inp mono" type="number" min="1" step="1" name="qty" value="' + activeFill.qty + '" required /></div>' +
+          '<div class="field"><label>Gross P&L ($)</label><div style="display:flex;gap:6px;"><input class="inp mono" type="number" step="0.01" name="grossPnl" value="' + activeFill.grossPnl + '" required /><button type="button" class="btn" data-action="calc-gross-pnl">Auto</button></div></div>' +
+          '<div class="field"><label>Entry Price</label><input class="inp mono" type="number" step="0.25" name="entryPrice" value="' + activeFill.entryPrice + '" required /></div>' +
+          '<div class="field"><label>Exit Price</label><input class="inp mono" type="number" step="0.25" name="exitPrice" value="' + activeFill.exitPrice + '" required /></div>' +
+          '<div class="field"><label>Entry Time (EST YYYY-MM-DDTHH:MM:SS)</label><input class="inp mono" name="entryTime" value="' + esc(activeFill.entryTime) + '" required /></div>' +
+          '<div class="field"><label>Exit Time (EST YYYY-MM-DDTHH:MM:SS)</label><input class="inp mono" name="exitTime" value="' + esc(activeFill.exitTime) + '" required /></div>' +
+        '</div>' +
+        '<div id="edit-preview-bar" class="banner" style="margin-top:10px;font-size:11px;">' +
+          'CME Date: <strong class="mono">' + cmeSessionDate(activeFill.entryTime) + '</strong> | Session: <strong>' + getSessionBlock(activeFill.entryTime) + '</strong> | Est Fee: <strong class="mono">-$' + feeEst.toFixed(2) + '</strong> | Net: <strong class="mono ' + (netEst >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(netEst, true) + '</strong>' +
+        '</div>' +
+        '<div class="field" style="margin-top:8px;"><label>Setup Tags</label><div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          DEFAULT_TAGS.map(function(tg) {
+            var on = (activeFill.tags || []).indexOf(tg) !== -1;
+            return '<span class="chip ' + (on ? 'active' : '') + '" data-action="toggle-edit-tag" data-val="' + esc(tg) + '">' + esc(tg) + '</span>';
+          }).join('') +
+        '</div><input type="hidden" name="tagsJson" value="' + esc(JSON.stringify(activeFill.tags || [])) + '" /></div>' +
+        '<div class="field" style="margin-top:8px;"><label>TradingView Chart URL</label><input class="inp" name="tvUrl" placeholder="https://www.tradingview.com/x/..." value="' + esc(activeFill.tvUrl || '') + '" /></div>' +
+        '<div class="field" style="margin-top:8px;"><label>Trade Notes</label><textarea class="inp" name="notes" rows="2">' + esc(activeFill.notes || '') + '</textarea></div>' +
+        (groupObj && groupObj.fills.length > 1 ? '<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--muted);"><input type="checkbox" name="applyToGroup" checked /> Apply tags, TradingView URL, and notes to all ' + groupObj.fills.length + ' fills in this group</label>' : '') +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">' +
+          (!isNew ? '<button type="button" class="btn btn-red" data-action="delete-fill" data-fid="' + esc(activeFill.id) + '" data-confirm="0">Delete Fill</button>' : '<span></span>') +
+          '<div style="display:flex;gap:8px;"><button type="button" class="btn" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">Save Trade</button></div>' +
+        '</div>' +
+      '</form>'
+    );
+  }
+
+  function openDayModal(ymd, data) {
+    var dm = data.dayMap[ymd];
+    if (!dm) return;
+    openModal(
+      '<div class="modal-head"><div class="modal-title">CME Session Breakdown — ' + esc(ymd) + '</div><button class="btn" data-action="close-modal">Close</button></div>' +
+      '<div class="grid grid-3" style="margin-bottom:12px;">' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">' + state.pnlMode.toUpperCase() + ' P&L</div><div class="kpi-val mono ' + (activePnl(dm) >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(activePnl(dm), true) + '</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Discipline Score</div><div class="kpi-val mono" style="color:' + scoreColor(dm.score.total) + ';">' + dm.score.total + '/100</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Peak Concurrent</div><div class="kpi-val mono">' + dm.peakConcurrent + ' MNQ</div></div>' +
+      '</div>' +
+      '<div class="table-wrap"><table><thead><tr><th>Entry (EST)</th><th>Side / Qty</th><th class="num">Gross</th><th class="num">Net</th><th>Flags</th></tr></thead><tbody>' +
+      dm.trades.map(function(g) {
+        var fl = g.isClean ? '<span class="pill pill-green">Clean</span>' : g.breaks.map(function(b){ return '<span class="pill pill-red" style="margin-right:3px;">' + esc(b.label) + '</span>'; }).join('');
+        if (g.isRunner) fl = '<span class="pill pill-blue" style="margin-right:3px;">Runner</span>' + fl;
+        return '<tr class="clickable" data-action="open-edit-group" data-val="' + esc(g.groupId) + '"><td class="mono">' + fmtTimeShort(g.entryTime) + '</td><td>' + esc(g.direction) + ' ' + g.qty + '</td><td class="num mono ' + (g.grossPnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(g.grossPnl, true) + '</td><td class="num mono ' + (g.netPnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(g.netPnl, true) + '</td><td>' + fl + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>'
+    );
+  }
+
+  function openWeekModal(satDate, data) {
+    var wk = data.weekMap[satDate];
+    if (!wk) return;
+    openModal(
+      '<div class="modal-head"><div class="modal-title">Weekly Rollup — Ending Sat ' + esc(satDate) + '</div><button class="btn" data-action="close-modal">Close</button></div>' +
+      '<div class="grid grid-3" style="margin-bottom:12px;">' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Weekly ' + state.pnlMode.toUpperCase() + '</div><div class="kpi-val mono ' + (activePnl(wk) >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(activePnl(wk), true) + '</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Weekly Score</div><div class="kpi-val mono" style="color:' + scoreColor(wk.score.total) + ';">' + wk.score.total + '/100</div></div>' +
+        '<div class="card" style="background:var(--surface2);"><div class="card-title">Volume</div><div class="kpi-val mono">' + wk.qty + ' MNQ</div></div>' +
+      '</div>' +
+      '<div class="table-wrap" style="margin-bottom:12px;"><table><thead><tr><th>CME Day</th><th class="num">Trades</th><th class="num">Score</th><th class="num">Net P&L</th></tr></thead><tbody>' +
+      wk.days.map(function(d) {
+        return '<tr><td class="mono">' + d.date + '</td><td class="num mono">' + d.trades.length + ' (' + d.wins + 'W/' + d.losses + 'L)</td><td class="num mono" style="color:' + scoreColor(d.score.total) + ';">' + d.score.total + '/100</td><td class="num mono ' + (d.netPnl >= 0 ? 'pos' : 'neg') + '">' + fmtMoney(d.netPnl, true) + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+      '<button class="btn btn-primary" data-action="jump-report-week" data-val="' + esc(satDate) + '">Open In Friday Report Card</button>'
+    );
+  }
+
+  function parseCsvText(text) {
+    var lines = text.replace(/\r/g, '').split('\n').filter(function(l) { return l.trim().length > 0; });
+    if (lines.length < 2) return [];
+    function splitRow(row) {
+      var out = [], cur = '', inQ = false;
+      for (var i = 0; i < row.length; i++) {
+        var ch = row[i];
+        if (ch === '"') { inQ = !inQ; }
+        else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+    var hdr = splitRow(lines[0]).map(function(h) { return h.toLowerCase(); });
+    function col(names) {
+      for (var i = 0; i < names.length; i++) { var idx = hdr.indexOf(names[i]); if (idx !== -1) return idx; }
+      return -1;
+    }
+    var iSym = col(['symbol']), iQty = col(['qty']), iBuyP = col(['buyprice']), iSellP = col(['sellprice']),
+        iPnl = col(['pnl']), iBuyT = col(['boughttimestamp']), iSellT = col(['soldtimestamp']),
+        iBuyId = col(['buyfillid']), iSellId = col(['sellfillid']);
+
+    function normTs(raw) {
+      var s = String(raw || '').trim();
+      var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})/.exec(s);
+      if (m) return m[3] + '-' + pad2(+m[1]) + '-' + pad2(+m[2]) + 'T' + pad2(+m[4]) + ':' + m[5] + ':' + m[6];
+      return s.replace(' ', 'T');
+    }
+    function parsePnlStr(s) {
+      var c = String(s || '0').replace(/[$,"\s]/g, '');
+      if (c.startsWith('(') && c.endsWith(')')) return -parseFloat(c.slice(1, -1));
+      return parseFloat(c) || 0;
+    }
+
+    var parsed = [];
+    for (var r = 1; r < lines.length; r++) {
+      var cols = splitRow(lines[r]);
+      if (cols.length < 6) continue;
+      var bt = normTs(cols[iBuyT]), st = normTs(cols[iSellT]);
+      var isLong = parseWall(bt).utcMs <= parseWall(st).utcMs;
+      parsed.push({
+        id: 'csv_' + Date.now() + '_' + r,
+        symbol: cols[iSym] || 'MNQZ6',
+        direction: isLong ? 'Long' : 'Short',
+        qty: parseInt(cols[iQty], 10) || 1,
+        entryPrice: parseFloat(isLong ? cols[iBuyP] : cols[iSellP]) || 0,
+        exitPrice: parseFloat(isLong ? cols[iSellP] : cols[iBuyP]) || 0,
+        entryTime: isLong ? bt : st, exitTime: isLong ? st : bt,
+        grossPnl: round2(parsePnlStr(cols[iPnl])),
+        buyFillId: iBuyId !== -1 ? cols[iBuyId] : '',
+        sellFillId: iSellId !== -1 ? cols[iSellId] : '',
+        tags: [], tvUrl: '', notes: ''
+      });
+    }
+    return parsed;
+  }
+
+  function importTradesDedup(incoming) {
+    var acc = getAccount(), added = 0, skipped = 0;
+    incoming.forEach(function(nt) {
+      var dup = acc.trades.some(function(ex) {
+        if (nt.buyFillId && nt.sellFillId && ex.buyFillId === nt.buyFillId && ex.sellFillId === nt.sellFillId) return true;
+        if (ex.entryTime === nt.entryTime && ex.exitTime === nt.exitTime && ex.qty === nt.qty && ex.entryPrice === nt.entryPrice && ex.exitPrice === nt.exitPrice) return true;
+        if (ex.direction === nt.direction && ex.qty === nt.qty && ex.grossPnl === nt.grossPnl && Math.abs(parseWall(ex.entryTime).utcMs - parseWall(nt.entryTime).utcMs) <= 2000) return true;
+        return false;
+      });
+      if (dup) skipped++; else { acc.trades.push(nt); added++; }
+    });
+    if (added > 0) markDirty();
+    return { added: added, skipped: skipped };
+  }
+
+  var lastData = null;
+  function render() {
+    var acc = getAccount(), data = analyzeAccount(acc);
+    lastData = data;
+    var body = '';
+    if (state.tab === 'dashboard') body = renderDashboard(acc, data);
+    else if (state.tab === 'calendar') body = renderCalendar(acc, data);
+    else if (state.tab === 'projection') body = renderProjection(acc, data);
+    else if (state.tab === 'journal') body = renderJournal(acc, data);
+    else if (state.tab === 'report') body = renderReport(acc, data);
+    else if (state.tab === 'rules') body = renderRules(acc);
+
+    document.getElementById('app').innerHTML = renderTopbar(acc) + '<div class="container">' + body + '</div>';
+    bindCharts();
+  }
+
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('[data-action]');
+    if (!el) return;
+    var act = el.getAttribute('data-action'), val = el.getAttribute('data-val');
+
+    if (act === 'set-tab') { state.tab = val; saveState(); render(); }
+    else if (act === 'set-pnl-mode') { state.pnlMode = val; saveState(); render(); }
+    else if (act === 'set-bal-mode') { state.balanceMode = val; saveState(); render(); }
+    else if (act === 'set-journal-view') { state.journalView = val; saveState(); render(); }
+    else if (act === 'cal-nav') {
+      var d = Number(val);
+      if (d === 0) { state.calYear = 2026; state.calMonth = 11; }
+      else {
+        state.calMonth += d;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      }
+      saveState(); render();
+    }
+    else if (act === 'open-export-modal') { openExportModal(); }
+    else if (act === 'close-modal') { closeModal(); }
+    else if (act === 'close-modal-bg') { if (e.target === el) closeModal(); }
+    else if (act === 'copy-json-backup') {
+      var box = document.getElementById('export-json-box');
+      copyTextRobust(box ? box.value : JSON.stringify(state, null, 2), 'JSON backup copied to clipboard');
+      getAccount().dirtyCount = 0; getAccount().lastBackup = new Date().toISOString(); saveState(); render();
+    }
+    else if (act === 'download-json-again') {
+      var js = JSON.stringify(state, null, 2);
+      var blob = new Blob([js], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'discipline_edge_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      showToast('Download triggered');
+    }
+    else if (act === 'copy-full-html') {
+      var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      copyTextRobust(fullHtml, 'Full HTML copied to clipboard');
+    }
+    else if (act === 'restore-from-textarea') {
+      var box = document.getElementById('export-json-box');
+      try {
+        var parsed = JSON.parse(box.value);
+        if (!parsed.accounts || !Array.isArray(parsed.accounts)) throw new Error('Invalid format');
+        state = parsed; saveState(); closeModal(); render(); showToast('Backup restored successfully');
+      } catch (err) { showToast('Invalid JSON backup: ' + err.message); }
+    }
+    else if (act === 'restore-from-file') {
+      var inp = document.getElementById('restore-json-file');
+      if (!inp || !inp.files[0]) { showToast('Choose a .json file first'); return; }
+      var fr = new FileReader();
+      fr.onload = function() {
+        try {
+          var parsed = JSON.parse(fr.result);
+          if (!parsed.accounts) throw new Error('Missing accounts');
+          state = parsed; saveState(); closeModal(); render(); showToast('JSON file restored');
+        } catch (err) { showToast('Invalid JSON file'); }
+      };
+      fr.readAsText(inp.files[0]);
+    }
+    else if (act === 'open-add-trade') { openTradeEditor(null, null); }
+    else if (act === 'open-edit-fill') { e.stopPropagation(); openTradeEditor(val, null); }
+    else if (act === 'open-edit-group') {
+      e.stopPropagation();
+      var g = lastData.grouped.find(function(x) { return x.groupId === val; });
+      if (g) openTradeEditor(g.fills[0].id, g);
+    }
+    else if (act === 'select-group-fill') {
+      var g2 = lastData.grouped.find(function(x) { return x.groupId === el.getAttribute('data-gid'); });
+      if (g2) openTradeEditor(el.getAttribute('data-fid'), g2);
+    }
+    else if (act === 'toggle-edit-tag') {
+      el.classList.toggle('active');
+      var form = document.getElementById('trade-edit-form');
+      if (form) {
+        var activeTags = Array.from(form.querySelectorAll('.chip.active')).map(function(c) { return c.getAttribute('data-val'); });
+        form.elements.tagsJson.value = JSON.stringify(activeTags);
+      }
+    }
+    else if (act === 'calc-gross-pnl') {
+      var f = document.getElementById('trade-edit-form');
+      if (!f) return;
+      var ep = parseFloat(f.elements.entryPrice.value) || 0;
+      var xp = parseFloat(f.elements.exitPrice.value) || 0;
+      var q = parseInt(f.elements.qty.value, 10) || 1;
+      var pv = pointValue(f.elements.symbol.value);
+      var diff = f.elements.direction.value === 'Long' ? (xp - ep) : (ep - xp);
+      f.elements.grossPnl.value = round2(diff * q * pv);
+      updateEditPreview();
+      showToast('Gross P&L calculated from entry/exit prices');
+    }
+    else if (act === 'delete-fill') {
+      if (el.getAttribute('data-confirm') !== '1') {
+        el.setAttribute('data-confirm', '1'); el.textContent = 'Confirm Delete Fill'; return;
+      }
+      var acc = getAccount(), fid = el.getAttribute('data-fid');
+      acc.trades = acc.trades.filter(function(t) { return t.id !== fid; });
+      markDirty(); closeModal(); render(); showToast('Fill deleted');
+    }
+    else if (act === 'open-day-modal') { openDayModal(val, lastData); }
+    else if (act === 'open-week-modal') { openWeekModal(val, lastData); }
+    else if (act === 'jump-report-week') { state.reportWeek = val; state.tab = 'report'; closeModal(); saveState(); render(); }
+    else if (act === 'proj-preset') {
+      state.proj.mode = val;
+      if (val === 'actual_wr') {
+        var awr = state.proj.winRateSource === 'raw' ? round2(lastData.rawWinRate) : round2(lastData.grpWinRate);
+        state.proj.customWr = awr;
+        state.proj.days = [
+          { date: '2026-12-14', label: 'Mon Dec 14', tpl: 'w2_l1' },
+          { date: '2026-12-15', label: 'Tue Dec 15', tpl: 'w1_l1' },
+          { date: '2026-12-16', label: 'Wed Dec 16', tpl: 'w0_l2' },
+          { date: '2026-12-17', label: 'Thu Dec 17', tpl: 'w2_l1' },
+          { date: '2026-12-18', label: 'Fri Dec 18', tpl: 'w2_l0' }
+        ];
+      } else if (val === 'conservative') {
+        state.proj.customWr = 58.3;
+        state.proj.days = [
+          { date: '2026-12-14', label: 'Mon Dec 14', tpl: 'w2_l1' },
+          { date: '2026-12-15', label: 'Tue Dec 15', tpl: 'w1_l1' },
+          { date: '2026-12-16', label: 'Wed Dec 16', tpl: 'w0_l2' },
+          { date: '2026-12-17', label: 'Thu Dec 17', tpl: 'w2_l1' },
+          { date: '2026-12-18', label: 'Fri Dec 18', tpl: 'w2_l0' }
+        ];
+      } else if (val === 'base') {
+        state.proj.customWr = 69.2;
+        state.proj.days = [
+          { date: '2026-12-14', label: 'Mon Dec 14', tpl: 'w2_l1' },
+          { date: '2026-12-15', label: 'Tue Dec 15', tpl: 'w2_l0' },
+          { date: '2026-12-16', label: 'Wed Dec 16', tpl: 'w1_l2' },
+          { date: '2026-12-17', label: 'Thu Dec 17', tpl: 'w2_l0' },
+          { date: '2026-12-18', label: 'Fri Dec 18', tpl: 'w2_l1' }
+        ];
+      } else if (val === 'empirical') {
+        state.proj.customWr = lastData.emp.wr;
+        state.proj.days = [
+          { date: '2026-12-14', label: 'Mon Dec 14', tpl: 'w2_l1' },
+          { date: '2026-12-15', label: 'Tue Dec 15', tpl: 'w2_l0' },
+          { date: '2026-12-16', label: 'Wed Dec 16', tpl: 'w2_l0' },
+          { date: '2026-12-17', label: 'Thu Dec 17', tpl: 'w2_l2' },
+          { date: '2026-12-18', label: 'Fri Dec 18', tpl: 'w2_l0' }
+        ];
+      }
+      saveState(); render();
+    }
+    else if (act === 'import-csv') {
+      var inp = document.getElementById('csv-file-input');
+      if (!inp || !inp.files[0]) { showToast('Select a Tradovate Performance.csv file first'); return; }
+      var fr = new FileReader();
+      fr.onload = function() {
+        var rows = parseCsvText(fr.result), res = importTradesDedup(rows);
+        render();
+        var st = document.getElementById('csv-status');
+        if (st) st.textContent = 'Parsed ' + rows.length + ' rows -> Added ' + res.added + ' new, Skipped ' + res.skipped + ' duplicates.';
+        showToast('Imported ' + res.added + ' new trades (' + res.skipped + ' duplicates skipped)');
+      };
+      fr.readAsText(inp.files[0]);
+    }
+    else if (act === 'test-dedup') {
+      var sample = [Object.assign({}, SEED_TRADES[0]), Object.assign({}, SEED_TRADES[1])];
+      var res = importTradesDedup(sample);
+      var st = document.getElementById('csv-status');
+      if (st) st.textContent = 'Dedup Test: Tested 2 overlapping fills -> Added ' + res.added + ', Blocked ' + res.skipped + ' duplicates.';
+      showToast('3-Tier Dedup Verified: ' + res.skipped + '/2 duplicates blocked');
+    }
+    else if (act === 'create-account') {
+      var id = 'acc_' + Date.now(), na = createDefaultAccount();
+      na.id = id; na.name = 'New Account (' + (state.accounts.length + 1) + ')'; na.trades = [];
+      state.accounts.push(na); state.activeAccountId = id;
+      saveState(); render(); showToast('Created blank account profile');
+    }
+    else if (act === 'reset-account') {
+      if (el.getAttribute('data-confirm') !== '1') {
+        el.setAttribute('data-confirm', '1'); el.textContent = 'Click Again To Restore Default 31 Trades'; return;
+      }
+      var acc = getAccount();
+      acc.trades = JSON.parse(JSON.stringify(SEED_TRADES));
+      acc.nominalStart = 50000; acc.realCapital = 2000; acc.fees.microRT = 1.88; acc.fees.miniRT = 5.76;
+      markDirty(); render(); showToast('Account reset to verified 31 trades ($51,275.74 Net)');
+    }
+  });
+
+  document.addEventListener('change', function(e) {
+    var el = e.target;
+    if (el.closest('#trade-edit-form')) { updateEditPreview(); return; }
+    var act = el.getAttribute('data-action');
+    if (!act) return;
+    if (act === 'switch-account') { state.activeAccountId = el.value; saveState(); render(); }
+    else if (act === 'journal-tag') { state.journalTag = el.value; saveState(); render(); }
+    else if (act === 'set-report-week') { state.reportWeek = el.value; saveState(); render(); }
+    else if (act === 'set-proj-day') {
+      var idx = Number(el.getAttribute('data-idx'));
+      state.proj.days[idx].tpl = el.value; saveState(); render();
+    }
+    else if (act === 'proj-wr-source') { state.proj.winRateSource = el.value; saveState(); render(); }
+    else if (act === 'proj-contracts') { state.proj.contracts = Number(el.value); saveState(); render(); }
+    else if (act === 'proj-tpw') { state.proj.tradesPerWeek = Math.max(5, Math.min(25, Number(el.value) || 12)); saveState(); render(); }
+    else if (act === 'proj-loss-model') { state.proj.lossModel = el.value; saveState(); render(); }
+  });
+
+  document.addEventListener('input', function(e) {
+    var el = e.target;
+    if (el.closest('#trade-edit-form')) { updateEditPreview(); return; }
+    var act = el.getAttribute('data-action');
+    if (act === 'journal-search') {
+      var pos = el.selectionStart;
+      state.journalSearch = el.value;
+      render();
+      var inp = document.getElementById('journal-search-input');
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    }
+    else if (act === 'proj-wr-slider') { state.proj.mode = 'custom'; state.proj.customWr = Number(el.value); saveState(); render(); }
+  });
+
+  document.addEventListener('submit', function(e) {
+    if (e.target.id === 'rules-form') {
+      e.preventDefault();
+      var acc = getAccount(), f = e.target.elements;
+      acc.name = f.name.value.trim() || acc.name;
+      acc.realCapital = parseFloat(f.realCapital.value) || 2000;
+      acc.nominalStart = parseFloat(f.nominalStart.value) || 50000;
+      acc.targetProfit = parseFloat(f.targetProfit.value) || 3000;
+      acc.fees.microRT = parseFloat(f.microRT.value) || 0;
+      acc.fees.miniRT = parseFloat(f.miniRT.value) || 0;
+      acc.rules.maxLossesPerDay = parseInt(f.maxLossesPerDay.value, 10) || 2;
+      acc.rules.maxStopPerContract = parseFloat(f.maxStopPerContract.value) || 250;
+      markDirty(); render(); showToast('Account rules & fees saved');
+    }
+    else if (e.target.id === 'trade-edit-form') {
+      e.preventDefault();
+      var acc = getAccount(), form = e.target, f = form.elements;
+      var isNew = form.getAttribute('data-is-new') === '1';
+      var fid = form.getAttribute('data-fid'), gid = form.getAttribute('data-gid');
+      var tags = [];
+      try { tags = JSON.parse(f.tagsJson.value || '[]'); } catch (err) {}
+      var updated = {
+        id: fid,
+        symbol: f.symbol.value.trim().toUpperCase() || 'MNQZ6',
+        direction: f.direction.value,
+        qty: Math.max(1, parseInt(f.qty.value, 10) || 1),
+        entryPrice: parseFloat(f.entryPrice.value) || 0,
+        exitPrice: parseFloat(f.exitPrice.value) || 0,
+        entryTime: f.entryTime.value.trim(),
+        exitTime: f.exitTime.value.trim(),
+        grossPnl: round2(parseFloat(f.grossPnl.value) || 0),
+        tags: tags, tvUrl: f.tvUrl.value.trim(), notes: f.notes.value.trim()
+      };
+      if (isNew) {
+        acc.trades.push(Object.assign({ buyFillId: '', sellFillId: '' }, updated));
+      } else {
+        var target = acc.trades.find(function(t) { return t.id === fid; });
+        if (target) Object.assign(target, updated);
+        if (gid && f.applyToGroup && f.applyToGroup.checked) {
+          var grp = lastData.grouped.find(function(x) { return x.groupId === gid; });
+          if (grp) {
+            grp.fills.forEach(function(gf) {
+              var rawF = acc.trades.find(function(t) { return t.id === gf.id; });
+              if (rawF) { rawF.tags = tags.slice(); rawF.tvUrl = updated.tvUrl; rawF.notes = updated.notes; }
+            });
+          }
+        }
+      }
+      markDirty(); closeModal(); render(); showToast(isNew ? 'Trade added' : 'Trade updated');
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    try { render(); }
+    catch (err) {
+      document.getElementById('app').innerHTML = '<div style="padding:24px;color:#ef4444;font-family:monospace;">Terminal Render Error: ' + esc(err && err.message ? err.message : String(err)) + '</div>';
+    }
+  });
+})();
+</script>
+</body>
+</html>
